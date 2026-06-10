@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_ia_provider_user,res.ia.provider user,model_res_ia_provider,group_ia_user,1,0,0,0
+access_res_ia_provider_manager,res.ia.provider manager,model_res_ia_provider,group_ia_manager,1,1,1,1
+access_ia_message_log_user,ia.message.log user,model_ia_message_log,group_ia_user,1,0,0,0
+access_ia_message_log_manager,ia.message.log manager,model_ia_message_log,group_ia_manager,1,1,1,1
+access_ia_prompt_template_user,ia.prompt.template user,model_ia_prompt_template,group_ia_user,1,0,0,0
+access_ia_prompt_template_manager,ia.prompt.template manager,model_ia_prompt_template,group_ia_manager,1,1,1,1
+access_res_ia_quota_user,res.ia.quota user,model_res_ia_quota,group_ia_user,1,0,0,0
+access_res_ia_quota_admin,res.ia.quota admin,model_res_ia_quota,group_ia_admin,1,1,1,1
+access_ia_suggestion_user,ia.suggestion user,model_ia_suggestion,group_ia_user,1,1,0,0
+access_ia_suggestion_manager,ia.suggestion manager,model_ia_suggestion,group_ia_manager,1,1,1,1
+access_ia_response_cache_manager,ia.response.cache manager,model_ia_response_cache,group_ia_manager,1,0,0,0
+access_ia_response_cache_admin,ia.response.cache admin,model_ia_response_cache,group_ia_admin,1,1,1,1
+access_ia_compose_wizard_user,ia.compose.wizard user,model_ia_compose_wizard,group_ia_user,1,1,1,0
+access_ia_compose_wizard_manager,ia.compose.wizard manager,model_ia_compose_wizard,group_ia_manager,1,1,1,1

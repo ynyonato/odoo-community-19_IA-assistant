@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ia_assistant" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ia.assistant</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Assistant IA" name="module_ia_assistant"
+                     groups="module_ia_assistant.group_ia_admin">
+                    <block title="Assistant IA" name="ia_assistant_setting_container">
+                        <setting string="Fournisseur par défaut"
+                                 help="Fournisseur IA utilisé pour le chatter et les automatisations.">
+                            <field name="ia_default_provider_id"/>
+                        </setting>
+                        <setting string="Quota par défaut"
+                                 help="Nombre de tokens alloués par utilisateur à chaque période.">
+                            <field name="ia_default_quota"/>
+                        </setting>
+                        <setting string="Langue par défaut">
+                            <field name="ia_default_language"/>
+                        </setting>
+                        <setting string="Modèles activés"
+                                 help="L'assistant IA n'apparaît que sur les modèles cochés ici.">
+                            <field name="ia_enabled_model_ids" widget="many2many_tags"/>
+                        </setting>
+                    </block>
+                    <block title="Webhook WhatsApp" name="ia_whatsapp_container">
+                        <setting string="Activer WhatsApp"
+                                 help="Activer le chatbot IA via le webhook Meta WhatsApp Business API.">
+                            <field name="ia_whatsapp_enabled"/>
+                        </setting>
+                        <setting string="Token de vérification"
+                                 help="Token librement défini, saisi dans la config Meta App.">
+                            <field name="ia_whatsapp_verify_token"/>
+                        </setting>
+                        <setting string="App Secret (HMAC)"
+                                 help="Clé secrète de l'app Meta pour vérifier les signatures.">
+                            <field name="ia_whatsapp_app_secret"/>
+                        </setting>
+                        <setting string="Phone Number ID">
+                            <field name="ia_whatsapp_phone_id"/>
+                        </setting>
+                        <setting string="Token d'accès">
+                            <field name="ia_whatsapp_token"/>
+                        </setting>
+                        <setting string="URL du webhook"
+                                 help="Collez cette URL dans la configuration du webhook Meta.">
+                            <field name="ia_whatsapp_webhook_url" readonly="1"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

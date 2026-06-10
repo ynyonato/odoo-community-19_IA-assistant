@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="module_ia_assistant.IaSuggestionCard">
+        <div class="o_ia_suggestion_card card mb-2">
+            <div class="card-body p-2">
+                <p class="card-text small mb-1" t-esc="props.suggestion.message"/>
+                <div class="d-flex gap-1">
+                    <button class="btn btn-sm btn-primary" t-on-click="() => props.onApply?.()">Appliquer</button>
+                    <button class="btn btn-sm btn-link" t-on-click="() => props.onDismiss?.()">Ignorer</button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

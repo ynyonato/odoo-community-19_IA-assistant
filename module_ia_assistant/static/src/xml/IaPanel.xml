@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="module_ia_assistant.IaPanel">
+        <div class="o_ia_panel_overlay" t-on-click="props.onClose">
+            <div class="o_ia_panel" t-on-click.stop="">
+                <div class="o_ia_panel_header d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0">
+                        <span class="o_ia_spark">✦</span> Assistant IA
+                    </h5>
+                    <button type="button" class="btn-close" aria-label="Fermer"
+                            t-on-click="props.onClose"/>
+                </div>
+
+                <div class="o_ia_panel_templates px-3 py-2" t-if="state.templates.length">
+                    <select class="form-select form-select-sm"
+                            t-on-change="(ev) => state.selectedTemplateId = ev.target.value ? parseInt(ev.target.value) : null">
+                        <option value="">— Modèle de prompt —</option>
+                        <t t-foreach="state.templates" t-as="tpl" t-key="tpl.id">
+                            <option t-att-value="tpl.id" t-esc="tpl.name"/>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="o_ia_panel_messages flex-grow-1 overflow-auto px-3 py-2">
+                    <t t-foreach="state.messages" t-as="msg" t-key="msg_index">
+                        <div t-attf-class="o_ia_bubble o_ia_bubble_{{msg.role}} mb-2">
+                            <t t-esc="msg.content"/>
+                        </div>
+                    </t>
+                    <div t-if="state.loading" class="o_ia_bubble o_ia_bubble_assistant o_ia_loading">
+                        <span class="o_ia_dots"><t t-esc="state.loadingText"/><t t-esc="state.loadingDots"/></span>
+                    </div>
+                </div>
+
+                <div class="o_ia_panel_footer px-3 py-2">
+                    <div class="o_ia_panel_stats small text-muted mb-1" t-if="state.tokensUsed">
+                        Tokens : <t t-esc="state.tokensUsed"/>
+                        <t t-if="state.costUsd"> — ~$<t t-esc="state.costUsd.toFixed(4)"/></t>
+                    </div>
+                    <textarea class="form-control o_ia_input mb-2" rows="3"
+                              t-att-placeholder="placeholder"
+                              t-model="state.input"
+                              t-on-keydown="onKeydown"/>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary flex-grow-1"
+                                t-att-disabled="state.loading or !state.input.trim()"
+                                t-on-click="onSend">
+                            Envoyer
+                        </button>
+                        <button class="btn btn-secondary"
+                                t-on-click="onInsertInChatter">
+                            Insérer dans le chatter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

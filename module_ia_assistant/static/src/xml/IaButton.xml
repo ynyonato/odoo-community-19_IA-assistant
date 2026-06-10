@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="module_ia_assistant.IaButton">
+        <t t-if="state.enabled and props.threadId">
+            <button type="button"
+                    class="o_ia_chatter_button btn btn-secondary text-nowrap me-1"
+                    title="Assistant IA"
+                    t-on-click="openPanel">
+                <span class="o_ia_spark">✦</span> IA
+                <IaQuotaBadge remaining="state.quotaRemaining" limit="state.quotaLimit"/>
+            </button>
+            <IaPanel t-if="state.panelOpen"
+                     resModel="props.threadModel"
+                     resId="props.threadId"
+                     threadId="props.threadId"
+                     language="state.language"
+                     onClose.bind="closePanel"
+                     onInsert.bind="onInsert"/>
+        </t>
+    </t>
+
+</templates>

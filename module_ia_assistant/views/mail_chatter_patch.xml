@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!--
+            Bouton ✦ IA bien visible dans le header des fiches.
+            Placé en haut à droite, style primaire, avec icône magique.
+        -->
+
+        <record id="ia_assistant_button_partner_form" model="ir.ui.view">
+            <field name="name">ia.assistant.button.res.partner.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="%(module_ia_assistant.action_ia_compose_wizard)d"
+                            type="action"
+                            class="oe_stat_button bg-primary text-white rounded-pill px-3"
+                            icon="fa-magic"
+                            string="✦ Assistant IA"
+                            help="Ouvrir l'assistant IA — rédaction automatique"
+                            groups="module_ia_assistant.group_ia_user"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="ia_assistant_button_sale_form" model="ir.ui.view">
+            <field name="name">ia.assistant.button.sale.order.form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="%(module_ia_assistant.action_ia_compose_wizard)d"
+                            type="action"
+                            class="oe_stat_button bg-primary text-white rounded-pill px-3"
+                            icon="fa-magic"
+                            string="✦ Assistant IA"
+                            help="Ouvrir l'assistant IA — rédaction automatique"
+                            groups="module_ia_assistant.group_ia_user"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="ia_assistant_button_crm_form" model="ir.ui.view">
+            <field name="name">ia.assistant.button.crm.lead.form</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="%(module_ia_assistant.action_ia_compose_wizard)d"
+                            type="action"
+                            class="oe_stat_button bg-primary text-white rounded-pill px-3"
+                            icon="fa-magic"
+                            string="✦ Assistant IA"
+                            help="Ouvrir l'assistant IA — rédaction automatique"
+                            groups="module_ia_assistant.group_ia_user"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

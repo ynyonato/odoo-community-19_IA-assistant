@@ -1,0 +1,768 @@
+# Translation — Éwé (Togo) / module_ia_assistant
+# Traduit par Yawo T. A. NYONATO
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: ynyonato@gmail.com\n"
+"POT-Creation-Date: 2026-06-10 10:00+0000\n"
+"PO-Revision-Date: 2026-06-10 10:00+0000\n"
+"Last-Translator: Yawo T. A. NYONATO\n"
+"Language-Team: Ewe\n"
+"Language: ew_TG\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: module_ia_assistant
+msgid "Assistant IA conversationnel intégré au chatter Odoo"
+msgstr "IA Kpekpeɖeŋu si wotsɔ de Odoo ƒe nudzɔdzɔ me"
+
+#. module: module_ia_assistant
+msgid ""
+"Assistant IA pour TPME — intégration chatter Odoo\n"
+"=================================================\n"
+"Expose un assistant IA conversationnel dans le chatter, connecté à\n"
+"Anthropic Claude, OpenAI GPT-4o, Google Gemini et/ou DeepSeek.\n"
+"Mode hors-ligne via Ollama inclus.\n"
+"\n"
+"Langues : Français, Éwé, Kabiyè."
+msgstr ""
+"IA Kpekpeɖeŋu na TPME — wotsɔ de Odoo ƒe nudzɔdzɔ me\n"
+"=====================================================\n"
+"IA Kpekpeɖeŋu le nudzɔdzɔ me, si wotsɔ ka ɖe Anthropic Claude,\n"
+"OpenAI GPT-4o, Google Gemini kple DeepSeek ŋu. Ollama hã le eme.\n"
+"\n"
+"Gbegbɔgblɔ : Fransegbe, Eʋegbe, Kabɩyɛgbe."
+
+msgid "IA User"
+msgstr "IA Zãla"
+
+msgid "Utilise l'assistant IA dans le chatter."
+msgstr "Zã IA kpekpeɖeŋu la le nudzɔdzɔ me."
+
+msgid "IA Manager"
+msgstr "IA Dzidzenu"
+
+msgid "Gère les templates, logs et suggestions IA."
+msgstr "Kpɔ IA tata, ŋlɔɖiwo kple ɖoɖowo dzi."
+
+msgid "IA Admin"
+msgstr "IA Dɔdzikpɔla"
+
+msgid "Configure les fournisseurs IA et les quotas."
+msgstr "Ðo IA tovɔlawo kple agbɔsɔsɔ ɖo."
+
+msgid "Fournisseur IA"
+msgstr "IA Tovɔla"
+
+msgid "Quota IA"
+msgstr "IA Agbɔsɔsɔ"
+
+msgid "Journal des messages IA"
+msgstr "IA Duɖime Ŋlɔɖi"
+
+msgid "Modèle de prompt IA"
+msgstr "IA Nyawo Kpɔɖeŋu"
+
+msgid "Suggestion proactive IA"
+msgstr "IA Ðoɖoɖo"
+
+msgid "Cache des réponses IA"
+msgstr "IA Ŋuɖoɖo Dzraɖo"
+
+msgid "Assistant de composition IA"
+msgstr "IA Ŋɔŋlɔ Kpekpeɖeŋu"
+
+msgid "Fournisseurs IA"
+msgstr "IA Tovɔlawo"
+
+msgid "Quotas IA"
+msgstr "IA Agbɔsɔsɔwo"
+
+msgid "Journal IA"
+msgstr "IA Ŋlɔɖi"
+
+msgid "Modèles de prompt"
+msgstr "Nyawo Kpɔɖeŋuwo"
+
+msgid "Suggestions IA"
+msgstr "IA Ðoɖowo"
+
+msgid "Assistant IA — Composer"
+msgstr "IA Kpekpeɖeŋu — Ŋɔŋlɔ"
+
+msgid "Assistant IA"
+msgstr "IA Kpekpeɖeŋu"
+
+msgid "Configuration"
+msgstr "Ðoɖo"
+
+msgid "Quotas"
+msgstr "Agbɔsɔsɔwo"
+
+msgid "Journal des appels"
+msgstr "Yɔyɔ Ŋlɔɖi"
+
+msgid "Suggestions"
+msgstr "Ðoɖowo"
+
+msgid "Assistant IA : Génération de suggestions proactives"
+msgstr "IA Kpekpeɖeŋu : Ðoɖowo Dzidzi"
+
+msgid "Assistant IA : Nettoyage du cache de réponses"
+msgstr "IA Kpekpeɖeŋu : Ŋuɖoɖo Dzraɖo Tutu"
+
+msgid "Provider IA"
+msgstr "IA Tovɔla"
+
+msgid "Tu es un assistant professionnel intégré à Odoo. Réponds de façon concise, utile et adaptée au contexte métier fourni. Langues supportées : français, éwé, kabiyè."
+msgstr "Ènye dɔwɔla kpekpeɖeŋu le Odoo me. Ðo eŋu kpuie, wòɖe vi, eye wòsɔ ɖe dɔwɔwɔ ƒe nɔnɔme si wotsɔ na ŋu. Gbegbɔgblɔ siwo li : Fransegbe, Eʋegbe, Kabɩyɛgbe."
+
+#, python-format
+msgid "Aucune clé API configurée pour le fournisseur %s."
+msgstr "API safui aɖeke mele %s tovɔla la si o."
+
+#, python-format
+msgid "La bibliothèque google-genai est requise pour Gemini. Installez-la : pip install google-genai"
+msgstr "Google-genai agbalẽdzraɖo hiã na Gemini. Tui ɖo : pip install google-genai"
+
+#, python-format
+msgid "Le fournisseur IA « %s » est inactif."
+msgstr "IA tovɔla « %s » medze dɔwɔwɔ gɔme o."
+
+#, python-format
+msgid "Fournisseur IA non supporté : %s"
+msgstr "IA tovɔla si womekpe ɖe eŋu o : %s"
+
+#, python-format
+msgid "Ollama injoignable. Vérifiez que le service est lancé sur %s."
+msgstr "Womate ŋu aɖo Ollama o. Kpɔ ɖa be dɔwɔwɔ la dze egɔme le %s."
+
+msgid "Connexion réussie"
+msgstr "Kadodo yi edzi"
+
+#, python-format
+msgid "Latence : %s ms — Modèle : %s"
+msgstr "Ɣeyiɣi : %s ms — Kpɔɖeŋu : %s"
+
+msgid "Échec de connexion"
+msgstr "Kadodo yi anyi"
+
+msgid "Erreur inconnue"
+msgstr "Vodada si womanyã o"
+
+msgid "La clé API est obligatoire pour ce fournisseur."
+msgstr "API safui hiã vevie na tovɔla sia."
+
+#, python-format
+msgid "Quota IA dépassé (%s / %s tokens). Contactez votre administrateur."
+msgstr "IA agbɔsɔsɔ to nuto (%s / %s dzesiwo). Yi ɖe miaƒe dɔdzikpɔla gbɔ."
+
+msgid "Un seul quota IA par utilisateur."
+msgstr "IA agbɔsɔsɔ ɖeka ko na zãla ɖe sia ɖe."
+
+#, python-format
+msgid "[Suggestion IA — %(type)s]\n%(message)s"
+msgstr "[IA Ðoɖoɖo — %(type)s]\n%(message)s"
+
+msgid ""
+"Rédige un message de relance poli pour le client {partner_name} "
+"(dernière activité il y a plus de 30 jours). Propose nos services, "
+"demande si tout va bien. Ton professionnel et chaleureux. "
+"80 mots maximum. Signé : l'équipe commerciale."
+msgstr ""
+"Ŋlɔ duɖime si me bubu le si nàɖo ɖe asi le {partner_name} ŋu "
+"(wòmegawɔ naneke ɖe ŋkeke 30 siawo nu o). Ðo míaƒe dɔwɔwɔwo ɖa, "
+"bia be ɖe nuwo le edzi yiyim mahã. Wònɔ abe dɔwɔla ene. "
+"Nya 80. Asiɖoɖo : asitsa ƒuƒoƒo."
+
+msgid ""
+"Rédige une alerte de réapprovisionnement pour le produit {product_name} "
+"(stock actuel : {qty_available}). Indique l'urgence et recommande "
+"une commande fournisseur. 60 mots maximum."
+msgstr ""
+"Ŋlɔ nuxlɔ̃ame ƒe ŋkɔnyanyɛ na nu {product_name} "
+"(nu siwo li fifia : {qty_available}). Ðe eƒe vevienyenye afia eye nàɖo "
+"tovɔla ɖeɖe ɖa. Nya 60."
+
+msgid ""
+"Rédige un e-mail de relance poli pour le devis {quotation_name} "
+"du client {partner_name}. Rappelle le montant, propose un appel "
+"pour répondre aux questions. Ton professionnel. 80 mots maximum."
+msgstr ""
+"Ŋlɔ e-mail si me bubu le si nàtsɔ aɖo ɖe asi le asiɖeɖe {quotation_name} "
+"si wòna {partner_name} ŋu. Ðo ga home la ɖe eŋu, ɖo yɔyɔ ɖa be "
+"nàɖo biabiawo ŋu. Wònɔ abe dɔwɔla ene. Nya 80."
+
+msgid ""
+"La bibliothèque Python « cryptography » est requise pour chiffrer les clés API. "
+"Installez-la via pip : pip install cryptography"
+msgstr ""
+"Python « cryptography » agbalẽdzraɖo hiã na API safuiwo ɣlaɣla. "
+"Tui ɖo : pip install cryptography"
+
+msgid "Réponds en français."
+msgstr "Ðo eŋu le Fransegbe me."
+
+msgid "Ŋlɔɖo ɖe Eʋegbe me."
+msgstr "Ŋlɔɖo ɖe Eʋegbe me."
+
+msgid "Ŋmaɖoɖo sʋʋŋʋ na Kabɩyɛ."
+msgstr "Ŋmaɖoɖo sʋʋŋʋ na Kabɩyɛ."
+
+msgid "Détecte la langue de l'utilisateur et réponds dans la même langue (français, éwé ou kabiyè de préférence)."
+msgstr "Dze si zãla ƒe gbe eye nàɖo eŋu le gbe ma ke me (Fransegbe, Eʋegbe alo Kabɩyɛgbe)."
+
+#, python-format
+msgid "L'assistant IA n'est pas activé pour le modèle %s."
+msgstr "IA kpekpeɖeŋu la mele dɔ wɔm na kpɔɖeŋu %s o."
+
+msgid "Enregistrement introuvable."
+msgstr "Womate ŋu akpɔ nuŋɔŋlɔ la o."
+
+msgid "Quota IA dépassé"
+msgstr "IA Agbɔsɔsɔ to nuto"
+
+msgid "Quota IA dépassé. Tokens restants : 0"
+msgstr "IA Agbɔsɔsɔ to nuto. Dzesi susɔ : 0"
+
+msgid "Aucun fournisseur IA actif configuré."
+msgstr "IA tovɔla aɖeke medze dɔwɔwɔ gɔme o."
+
+msgid "Quota IA dépassé après cet appel."
+msgstr "IA Agbɔsɔsɔ to nuto le yɔyɔ sia megbe."
+
+#, python-format
+msgid "[IA Assistant]\n%s"
+msgstr "[IA Kpekpeɖeŋu]\n%s"
+
+#, python-format
+msgid "Contact WhatsApp %s"
+msgstr "WhatsApp Kadodo %s"
+
+#, python-format
+msgid "WhatsApp — %s"
+msgstr "WhatsApp — %s"
+
+msgid "WhatsApp configuration incomplete. Set phone_id and token in IA Assistant settings."
+msgstr "WhatsApp ɖoɖo mewu enu o. Ðo phone_id kple token IA Kpekpeɖeŋu me."
+
+msgid ""
+"Tu réponds à un message WhatsApp. Ton client est {partner_name}. "
+"Sois concis, chaleureux et professionnel. "
+"150 mots maximum. Langue : français."
+msgstr ""
+"Èle duɖime aɖe ŋu ɖom le WhatsApp dzi. Wò asitsala enye {partner_name}. "
+"Wò nɔ kpuie, nɔ adzɔgbe me, eye nàwɔ dɔ abe dɔwɔla ene. "
+"Nya 150. Gbe : Fransegbe."
+
+#, python-format
+msgid ""
+"[WhatsApp — %(phone)s]\n"
+"➡️ %(in_msg)s\n"
+"\n"
+"⬅️ IA: %(response)s"
+msgstr ""
+"[WhatsApp — %(phone)s]\n"
+"➡️ %(in_msg)s\n"
+"\n"
+"⬅️ IA: %(response)s"
+
+msgid "Aucun fournisseur IA actif."
+msgstr "IA tovɔla aɖeke medze dɔwɔwɔ gɔme o."
+
+msgid "Veuillez saisir une instruction ou sélectionner un modèle."
+msgstr "Taflatse ŋlɔ mɔfiame alo ti kpɔɖeŋu aɖe."
+
+#, python-format
+msgid "Erreur lors de la génération : %s"
+msgstr "Vodada le dzidzi me : %s"
+
+msgid "Ce modèle ne supporte pas le chatter."
+msgstr "Kpɔɖeŋu sia mekpe nudzɔdzɔa ɖe ta o."
+
+msgid "Généré par IA Assistant"
+msgstr "IA Kpekpeɖeŋu dzii"
+
+msgid "Texte copié"
+msgstr "Woɖe nyati la"
+
+msgid "Le texte généré a été copié dans le presse-papier."
+msgstr "Woɖe nyati si IA dzi la ɖe klɔ̃a dzi."
+
+# --- Champs ---
+msgid "Nom"
+msgstr "Ŋkɔ"
+
+msgid "Fournisseur"
+msgstr "Tovɔla"
+
+msgid "Clé API"
+msgstr "API Safui"
+
+msgid "Clé API (masquée)"
+msgstr "API Safui (ɣlaɣla)"
+
+msgid "Modèle"
+msgstr "Kpɔɖeŋu"
+
+msgid "Tokens max."
+msgstr "Dzesi Gãtɔ"
+
+msgid "Température"
+msgstr "Dzodzododo"
+
+msgid "Actif"
+msgstr "Le Dɔ Wɔm"
+
+msgid "Timeout (s)"
+msgstr "Ɣeyiɣi Se (s)"
+
+msgid "Prompt système"
+msgstr "Kɔmpiuta Nya"
+
+msgid "Prix entrée ($/M tokens)"
+msgstr "Home Geɖe ($/M dzesiwo)"
+
+msgid "Prix sortie ($/M tokens)"
+msgstr "Home Doɖe ($/M dzesiwo)"
+
+msgid "Séquence"
+msgstr "Ðoɖo"
+
+msgid "Tarif en dollars US par million de tokens en entrée."
+msgstr "Home le US dɔla me na dzesi miliɔn ɖe sia ɖe le geɖe me."
+
+msgid "Tarif en dollars US par million de tokens en sortie."
+msgstr "Home le US dɔla me na dzesi miliɔn ɖe sia ɖe le doɖe me."
+
+msgid "Utilisateur"
+msgstr "Zãla"
+
+msgid "Département"
+msgstr "Akpanyenye"
+
+msgid "Tokens utilisés"
+msgstr "Dzesi Siwo Wozã"
+
+msgid "Limite de tokens"
+msgstr "Dzesi Se"
+
+msgid "Période"
+msgstr "Ɣeyiɣi"
+
+msgid "Prochaine réinitialisation"
+msgstr "Gbugbɔgaɖo Ðe Akpa"
+
+msgid "Quota dépassé"
+msgstr "Agbɔsɔsɔ To Nuto"
+
+msgid "Tokens restants"
+msgstr "Dzesi Susɔ"
+
+msgid "Modèle source"
+msgstr "Gɔme Kpɔɖeŋu"
+
+msgid "ID source"
+msgstr "Gɔme ID"
+
+msgid "Tokens prompt"
+msgstr "Nya Dzesiwo"
+
+msgid "Tokens complétion"
+msgstr "Wuenu Dzesiwo"
+
+msgid "Tokens total"
+msgstr "Dzesiwo Katã"
+
+msgid "Coût (USD)"
+msgstr "Home (USD)"
+
+msgid "Temps de réponse (ms)"
+msgstr "Ŋuɖoɖo Ɣeyiɣi (ms)"
+
+msgid "Statut"
+msgstr "Nɔnɔme"
+
+msgid "Message d'erreur"
+msgstr "Vodada Duɖime"
+
+msgid "Langue détectée"
+msgstr "Gbe Si Wodze Si"
+
+msgid "Type"
+msgstr "Ƒomevi"
+
+msgid "Langue"
+msgstr "Gbe"
+
+msgid "Corps du prompt"
+msgstr "Nya Ŋutila"
+
+msgid "Par défaut"
+msgstr "Gɔmedzedze"
+
+msgid "Utilisations"
+msgstr "Zazãwo"
+
+msgid "Enregistrement"
+msgstr "Nuŋɔŋlɔ"
+
+msgid "Message"
+msgstr "Duɖime"
+
+msgid "Priorité"
+msgstr "Vevenyenye"
+
+msgid "État"
+msgstr "Nɔnɔme"
+
+msgid "Assigné à"
+msgstr "Wotsɔe Na"
+
+msgid "Échéance"
+msgstr "Ɣeyiɣi Se"
+
+msgid "Appel IA associé"
+msgstr "IA Yɔyɔ Si Ðo"
+
+msgid "Clé de cache"
+msgstr "Dzraɖo Safui"
+
+msgid "Hash du prompt"
+msgstr "Nya Hash"
+
+msgid "Réponse"
+msgstr "Ŋuɖoɖo"
+
+msgid "Mis en cache"
+msgstr "Wotsɔe Ðo Dzraɖo Me"
+
+msgid "Accès"
+msgstr "Geɖe"
+
+msgid "Instruction complémentaire"
+msgstr "Mɔfiame Bubu"
+
+msgid "Langue de réponse"
+msgstr "Ŋuɖoɖo Gbe"
+
+msgid "Texte généré"
+msgstr "Nyati Si Wodzi"
+
+# --- Sélections ---
+msgid "Anthropic Claude"
+msgstr "Anthropic Claude"
+
+msgid "OpenAI GPT-4o"
+msgstr "OpenAI GPT-4o"
+
+msgid "DeepSeek"
+msgstr "DeepSeek"
+
+msgid "Google Gemini"
+msgstr "Google Gemini"
+
+msgid "Ollama (local / hors-ligne)"
+msgstr "Ollama (nutome / belila)"
+
+msgid "Jour"
+msgstr "Ŋkeke"
+
+msgid "Semaine"
+msgstr "Kɔsi"
+
+msgid "Mois"
+msgstr "Zleti"
+
+msgid "OK"
+msgstr "Enyo"
+
+msgid "Erreur"
+msgstr "Vodada"
+
+msgid "Devis"
+msgstr "Asiɖeɖe"
+
+msgid "E-mail client"
+msgstr "Asitsala E-mail"
+
+msgid "Réseaux sociaux"
+msgstr "Hadome Kadodowo"
+
+msgid "Rapport"
+msgstr "Nyatakaka"
+
+msgid "Personnalisé"
+msgstr "Amesi Ŋu Wotu"
+
+msgid "Français"
+msgstr "Fransegbe"
+
+msgid "Éwé"
+msgstr "Eʋegbe"
+
+msgid "Kabiyè"
+msgstr "Kabɩyɛgbe"
+
+msgid "Auto-détection"
+msgstr "Eɖokui Si Dze"
+
+msgid "Relance client"
+msgstr "Asitsala Gbugbɔgaɖoɖo"
+
+msgid "Réapprovisionnement"
+msgstr "Gbugbɔtsɔtsɔ Va"
+
+msgid "Opportunité upsell"
+msgstr "Nudzadzra Mɔnukpɔkpɔ"
+
+msgid "Anomalie détectée"
+msgstr "Vodada Si Wokpɔ"
+
+msgid "Normal"
+msgstr "Gbesiagbe"
+
+msgid "Important"
+msgstr "Veavitɔ"
+
+msgid "Urgent"
+msgstr "Kpata"
+
+msgid "En attente"
+msgstr "Le Lalam"
+
+msgid "Traitée"
+msgstr "Wowu Enu"
+
+msgid "Ignorée"
+msgstr "Wogbe"
+
+msgid "Saisie"
+msgstr "Ŋɔŋlɔ"
+
+msgid "Génération en cours…"
+msgstr "Dzidzi yim…"
+
+msgid "Aperçu"
+msgstr "Kpɔ Ða"
+
+msgid "Terminé"
+msgstr "Wowu Enu"
+
+# --- Vues ---
+msgid "Tester la connexion"
+msgstr "Do Kadodo Kpɔ"
+
+msgid "Inactif"
+msgstr "Medze Dɔwɔwɔ Gɔme O"
+
+msgid "Tarification (USD / million de tokens)"
+msgstr "Homedodo (USD / dzesi miliɔn)"
+
+msgid "Appliquer"
+msgstr "Zã"
+
+msgid "Ignorer"
+msgstr "Gbe"
+
+msgid "Rouvrir"
+msgstr "Gbugbɔʋu"
+
+msgid "Enregistrement concerné"
+msgstr "Nuŋɔŋlɔ Si Ŋu Wonye"
+
+msgid "Message généré par l'IA"
+msgstr "IA Duɖime Si Dzi"
+
+msgid "— Aucun (saisie libre) —"
+msgstr "— Aɖeke (ŋɔŋlɔ bɔbɔe) —"
+
+msgid "Décrivez ce que l'IA doit rédiger…"
+msgstr "Ðo nu si IA aŋlɔ ɖa…"
+
+msgid "L'assistant IA rédige votre texte…"
+msgstr "IA kpekpeɖeŋu la le wò nyati ŋlɔm…"
+
+msgid "Texte généré par l'IA…"
+msgstr "IA nyati si dzi…"
+
+msgid "Texte publié avec succès."
+msgstr "Wota nyati la edzi."
+
+msgid "Générer"
+msgstr "Dzi"
+
+msgid "Poster dans le chatter"
+msgstr "Ðoe Ðe Nudzɔdzɔ Me"
+
+msgid "Envoyer par e-mail"
+msgstr "Ðoe Ðo Ðe E-mail Dzi"
+
+msgid "← Modifier"
+msgstr "← Trɔ Asi Le Eŋu"
+
+msgid "Fermer"
+msgstr "Tu"
+
+msgid "Utilisez {partner_name}, {quotation_name}, etc."
+msgstr "Zã {partner_name}, {quotation_name}, bubwo."
+
+msgid "Fournisseur par défaut"
+msgstr "Tovɔla Gɔmedzedze"
+
+msgid "Fournisseur IA utilisé pour le chatter et les automatisations."
+msgstr "IA tovɔla si wozã na nudzɔdzɔ kple dɔwɔwɔ siwo wɔa wo ɖokui."
+
+msgid "Quota par défaut"
+msgstr "Agbɔsɔsɔ Gɔmedzedze"
+
+msgid "Nombre de tokens alloués par utilisateur à chaque période."
+msgstr "Dzesi siwo wotsɔ na zãla ɖe sia ɖe le ɣeyiɣi ɖe sia ɖe me."
+
+msgid "Langue par défaut"
+msgstr "Gbe Gɔmedzedze"
+
+msgid "Modèles activés"
+msgstr "Kpɔɖeŋu Siwo Dze Dɔ Gɔme"
+
+msgid "L'assistant IA n'apparaît que sur les modèles cochés ici."
+msgstr "IA kpekpeɖeŋu la dzena le kpɔɖeŋu siwo woti la ko dzi."
+
+msgid "Activer WhatsApp"
+msgstr "Dze WhatsApp Gɔme"
+
+msgid "Activer le chatbot IA via le webhook Meta WhatsApp Business API."
+msgstr "Dze IA dzeɖoɖo gɔme to Meta WhatsApp Business API dzi."
+
+msgid "Token de vérification"
+msgstr "Kpɔɖeŋu Token"
+
+msgid "Token librement défini, saisi dans la config Meta App."
+msgstr "Token si wò ɖokui ɖo, dee ɖe Meta App ɖoɖo me."
+
+msgid "App Secret (HMAC)"
+msgstr "App Ɣaɣla (HMAC)"
+
+msgid "Clé secrète de l'app Meta pour vérifier les signatures."
+msgstr "Meta app ƒe ɣaɣla safui na asiɖoɖowo kpɔkpɔ."
+
+msgid "Phone Number ID"
+msgstr "Fon Ƒe ID"
+
+msgid "Token d'accès"
+msgstr "Geɖe Token"
+
+msgid "URL du webhook"
+msgstr "Webhook URL"
+
+msgid "Collez cette URL dans la configuration du webhook Meta."
+msgstr "Ku URL sia ɖe Meta webhook ɖoɖo me."
+
+msgid "✦ Assistant IA"
+msgstr "✦ IA Kpekpeɖeŋu"
+
+msgid "Ouvrir l'assistant IA — rédaction automatique"
+msgstr "Ʋu IA kpekpeɖeŋu — eɖokui si ŋɔŋlɔ"
+
+msgid "Fournisseur IA par défaut"
+msgstr "IA Tovɔla Gɔmedzedze"
+
+msgid "Quota global par défaut (tokens)"
+msgstr "Agbɔsɔsɔ Gã Gɔmedzedze (dzesiwo)"
+
+msgid "Langue IA par défaut"
+msgstr "IA Gbe Gɔmedzedze"
+
+msgid "Modèles Odoo activés pour l'IA"
+msgstr "Odoo Kpɔɖeŋu Siwo Dze Gɔme Na IA"
+
+msgid "Activer le chatbot WhatsApp"
+msgstr "Dze WhatsApp IA Dzeɖoɖo Gɔme"
+
+msgid "Token de vérification webhook"
+msgstr "Webhook Kpɔɖeŋu Token"
+
+msgid "WhatsApp Phone Number ID"
+msgstr "WhatsApp Fon Ƒe ID"
+
+msgid "Token d'accès WhatsApp"
+msgstr "WhatsApp Geɖe Token"
+
+msgid "App Secret (HMAC)"
+msgstr "App Ɣaɣla (HMAC)"
+
+msgid "URL du webhook"
+msgstr "Webhook URL"
+
+# JS / OWL strings
+msgid "Envoyer"
+msgstr "Ðo Ða"
+
+msgid "Insérer dans le chatter"
+msgstr "Ðoe Ðe Nudzɔdzɔ Me"
+
+msgid "Posez votre question à l'assistant IA…"
+msgstr "Bia wò nya IA kpekpeɖeŋu la…"
+
+msgid "Réflexion"
+msgstr "Buabubu"
+
+msgid "Erreur de communication avec l'assistant IA."
+msgstr "Vodada le kadodo me kple IA kpekpeɖeŋu."
+
+msgid "Réponse insérée dans le chatter."
+msgstr "Woɖe ŋuɖoɖo ɖe nudzɔdzɔ me."
+
+msgid "Copier"
+msgstr "Ðee"
+
+msgid "Tokens restants : "
+msgstr "Dzesi Susɔ : "
+
+msgid "Aucun fournisseur IA n'a pu répondre. Vérifiez vos connexions."
+msgstr "IA tovɔla aɖeke mete ŋu ɖo eŋu o. Kpɔ wò kadodowo ɖa."
+
+msgid "L'assistant n'a pas pu générer de réponse. Réessayez."
+msgstr "Kpekpeɖeŋu mete ŋu dzi ŋuɖoɖo o. Gbugbɔ te kpɔ."
+
+msgid "Je n'ai pas pu répondre avec ma source principale. Je consulte une source externe…"
+msgstr "Nyemete ŋu ɖo eŋu kple nye vevi tsoƒe o. Mele tsoƒe bubu dim…"
+
+msgid "Ouvrir l'assistant IA"
+msgstr "Ʋu IA Kpekpeɖeŋu"
+
+msgid "— Modèle de prompt —"
+msgstr "— Nyawo Kpɔɖeŋu —"
+
+msgid "Fournisseur de secours"
+msgstr "Tovɔla Xoxo"
+
+msgid "Utilisé automatiquement si le fournisseur principal échoue."
+msgstr "Wozãnɛ le eɖokui si me ne vevi tovɔla la yi anyi."
+
+msgid "🔧 Erreur technique"
+msgstr "🔧 Mɔ̃ɖaŋu Vodada"
+
+msgid "🚧 Je suis bloqué(e)"
+msgstr "🚧 Woxe mɔ nam"
+
+msgid "🧭 Où trouver…"
+msgstr "🧭 Afisi Nàkpɔ…"
+
+msgid "⚡ Astuce & raccourci"
+msgstr "⚡ Aɖaŋu & Mɔ Kpui"
+
+msgid "📋 À quoi sert ce champ ?"
+msgstr "📋 Nuka Ŋuti Nuƒe sia le ?"
+
+msgid "📝 Procédure pas à pas"
+msgstr "📝 Mɔfiame Afɔ Afɔ Nu"
+
+msgid "📥 Importer / Exporter"
+msgstr "📥 Tsɔ Va / Ðo Ða"
+
+msgid "✉️ Relance devis"
+msgstr "✉️ Asiɖeɖe Gbugbɔgaɖoɖo"

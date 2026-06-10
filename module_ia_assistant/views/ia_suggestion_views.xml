@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ia_suggestion_tree" model="ir.ui.view">
+        <field name="name">ia.suggestion.tree</field>
+        <field name="model">ia.suggestion</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="suggestion_type"/>
+                <field name="res_display_name"/>
+                <field name="priority"/>
+                <field name="state"/>
+                <field name="assigned_to"/>
+                <field name="due_date"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ia_suggestion_form" model="ir.ui.view">
+        <field name="name">ia.suggestion.form</field>
+        <field name="model">ia.suggestion</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_apply" type="object"
+                            string="Appliquer" class="btn-primary"
+                            invisible="state != 'pending'"/>
+                    <button name="action_dismiss" type="object"
+                            string="Ignorer"
+                            invisible="state != 'pending'"/>
+                    <button name="action_reopen" type="object"
+                            string="Rouvrir"
+                            invisible="state == 'pending'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,done,dismissed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="suggestion_type"/>
+                        <field name="priority"/>
+                        <field name="assigned_to"/>
+                        <field name="due_date"/>
+                    </group>
+                    <group string="Enregistrement concerné">
+                        <field name="res_model"/>
+                        <field name="res_id"/>
+                        <field name="res_display_name" readonly="1"/>
+                    </group>
+                    <group string="Message généré par l'IA">
+                        <field name="message" nolabel="1" colspan="2"/>
+                    </group>
+                    <group>
+                        <field name="log_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ia_suggestion_kanban" model="ir.ui.view">
+        <field name="name">ia.suggestion.kanban</field>
+        <field name="model">ia.suggestion</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="suggestion_type"/>
+                <field name="priority"/>
+                <field name="state"/>
+                <field name="res_display_name"/>
+                <field name="due_date"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card" t-attf-class="{{state == 'pending' and 'o_kanban_record_has_alert' or ''}}">
+                            <div class="oe_kanban_content">
+                                <div class="row">
+                                    <div class="col-8">
+                                        <strong><field name="suggestion_type"/></strong>
+                                    </div>
+                                    <div class="col-4 text-end">
+                                        <field name="priority" widget="priority"/>
+                                    </div>
+                                </div>
+                                <div class="text-muted small mb-2">
+                                    <field name="res_display_name"/>
+                                </div>
+                                <div class="small" t-if="record.message.raw_value">
+                                    <t t-esc="record.message.raw_value[:120]"/>
+                                    <t t-if="record.message.raw_value.length > 120">…</t>
+                                </div>
+                            </div>
+                            <div class="oe_kanban_bottom_left">
+                                <field name="due_date"/>
+                            </div>
+                            <div class="oe_kanban_bottom_right">
+                                <field name="state"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_ia_suggestion" model="ir.actions.act_window">
+        <field name="name">Suggestions IA</field>
+        <field name="res_model">ia.suggestion</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{
+            'search_default_pending': 1,
+        }</field>
+    </record>
+
+    <record id="action_ia_suggestion_pending" model="ir.actions.act_window">
+        <field name="name">Suggestions en attente</field>
+        <field name="res_model">ia.suggestion</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('state', '=', 'pending')]</field>
+    </record>
+
+</odoo>

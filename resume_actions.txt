@@ -1,0 +1,384 @@
+# MISSION
+Tu es un développeur Odoo senior. Crée un module Odoo 19 Community complet,
+prêt à être publié sur apps.odoo.com, intitulé :
+
+  module_ia_assistant  (technical name : module_ia_assistant)
+  Nom affiché         : "IA Assistant — Claude & GPT-4o"
+  Catégorie           : Productivity
+  Licence             : LGPL-3
+
+Le module expose un assistant IA conversationnel directement dans le chatter Odoo,
+connecté à l'API Anthropic Claude et/ou OpenAI GPT-4o, pensé pour les TPME
+francophones (FR · Éwé · Kabiyè) mais utilisable dans toute instance Odoo 17.
+
+---
+
+# STACK & CONTRAINTES TECHNIQUES
+
+- Odoo 19.0 Co,,unity (API OWL 2 + Python 3.10+)
+- Pas de dépendance externe non-standard hormis anthropic et openai (pip)
+- Base Odoo déclarée dans __manifest__ : mail, discuss, web, base_setup 
+- Tous les views en XML Odoo natif (QWeb + Form/List/Kanban)
+- JS/OWL uniquement via assets dans __manifest__ (pas de build step externe)
+- i18n : fichiers .po pour fr_FR, ew_TG (éwé), kbp_TG (kabiyè)
+- Tests : au moins 1 TransactionCase par modèle principal
+- Respecter le guide de contribution Odoo : pas de print(), logger Python standard,
+  pas de champ name redondant, _description sur chaque modèle
+
+---
+
+# ARBORESCENCE À GÉNÉRER
+
+```
+module_ia_assistant/
+├── __manifest__.py
+├── __init__.py
+├── requirements.txt                   # anthropic>=0.25, openai>=1.30
+│
+├── models/
+│   ├── __init__.py
+│   ├── ia_provider.py                 # res.ia.provider
+│   ├── ia_quota.py                    # res.ia.quota
+│   ├── ia_message_log.py              # ia.message.log
+│   ├── ia_suggestion.py               # ia.suggestion
+│   ├── ia_template.py                 # ia.prompt.template
+│   └── mail_thread_mixin.py           # mixin sur mail.thread
+│
+├── wizard/
+│   ├── __init__.py
+│   └── ia_compose_wizard.py           # wizard de composition IA
+│
+├── controllers/
+│   ├── __init__.py
+│   ├── main.py                        # route /web/ia_assistant/chat (JSON-RPC)
+│   └── whatsapp_webhook.py            # route /ia/whatsapp/webhook (POST)
+│
+├── views/
+│   ├── ia_provider_views.xml
+│   ├── ia_quota_views.xml
+│   ├── ia_message_log_views.xml
+│   ├── ia_suggestion_views.xml
+│   ├── ia_template_views.xml
+│   ├── res_config_settings_views.xml
+│   ├── mail_chatter_patch.xml         # inject bouton IA dans chatter
+│   └── menus.xml
+│
+├── security/
+│   ├── ir.model.access.csv
+│   └── ia_security.xml                # groupes : IA User / IA Manager / IA Admin
+│
+├── static/
+│   └── src/
+│       ├── components/
+│       │   ├── IaButton.js            # OWL : bouton IA dans chatter toolbar
+│       │   ├── IaPanel.js             # OWL : panel conversation latéral
+│       │   ├── IaQuotaBadge.js        # OWL : badge quota restant
+│       │   └── IaSuggestionCard.js    # OWL : carte suggestion proactive
+│       ├── scss/
+│       │   └── ia_assistant.scss
+│       └── xml/
+│           ├── IaButton.xml
+│           ├── IaPanel.xml
+│           ├── IaQuotaBadge.xml
+│           └── IaSuggestionCard.xml
+│
+├── data/
+│   ├── ia_template_data.xml           # templates prêts à l'emploi (devis, relance…)
+│   └── ia_cron_data.xml               # cron : suggestions proactives toutes les 4h
+│
+├── i18n/
+│   ├── fr_FR.po
+│   ├── ew_TG.po
+│   └── kbp_TG.po
+│
+└── tests/
+    ├── __init__.py
+    ├── test_ia_provider.py
+    ├── test_ia_quota.py
+    └── test_ia_suggestion.py
+```
+
+---
+
+# MODÈLES DÉTAILLÉS
+
+## res.ia.provider  (ia_provider.py)
+```python
+# Champs obligatoires :
+provider       = Selection([('anthropic','Anthropic Claude'),('openai','OpenAI GPT-4o')], default='anthropic')
+api_key        = Char(string='Clé API', required=True)          # stockée chiffrée (fields.Char + _sql_constraints)
+model_name     = Char(default='claude-sonnet-4-20250514')       # ou 'gpt-4o'
+max_tokens     = Integer(default=1024)
+temperature    = Float(default=0.3)
+is_active      = Boolean(default=True)
+timeout_sec    = Integer(default=30)
+system_prompt  = Text()                                         # prompt système global configurable
+
+# Méthodes :
+def call_api(self, messages: list[dict], context_odoo: dict) -> str
+    # Gère anthropic.Anthropic() ou openai.OpenAI() selon provider
+    # Injecte context_odoo dans le system prompt
+    # Gère les exceptions (RateLimitError, APIConnectionError) avec retry x3
+    # Log chaque appel dans ia.message.log
+
+def test_connection(self) -> dict
+    # Retourne {'success': bool, 'latency_ms': int, 'model': str}
+```
+
+## res.ia.quota  (ia_quota.py)
+```python
+user_id        = Many2one('res.users', required=True)
+department_id  = Many2one('hr.department', optional=True)
+tokens_used    = Integer(default=0, readonly=True)
+tokens_limit   = Integer(default=50000)                        # configurable
+period         = Selection([('daily','Jour'),('weekly','Semaine'),('monthly','Mois')], default='monthly')
+reset_date     = Date()
+is_blocked     = Boolean(compute='_compute_is_blocked', store=True)
+
+# Méthodes :
+def increment(self, tokens: int)
+def reset_if_due(self)
+def _compute_is_blocked(self)   # True si tokens_used >= tokens_limit
+```
+
+## ia.message.log  (ia_message_log.py)
+```python
+user_id        = Many2one('res.users')
+provider_id    = Many2one('res.ia.provider')
+res_model      = Char()                                        # modèle Odoo source
+res_id         = Integer()                                     # ID enregistrement source
+prompt_tokens  = Integer()
+completion_tokens = Integer()
+total_tokens   = Integer()
+cost_usd       = Float(digits=(10,6))                         # calculé selon tarif provider
+response_time_ms = Integer()
+status         = Selection([('ok','OK'),('error','Erreur'),('quota','Quota dépassé')])
+error_message  = Text()
+language_detected = Char()                                     # 'fr', 'ew', 'kbp'
+```
+
+## ia.suggestion  (ia_suggestion.py)
+```python
+# Suggestions proactives générées par le cron
+res_model      = Char()
+res_id         = Integer()
+suggestion_type = Selection([
+    ('followup','Relance client'),
+    ('restock','Réapprovisionnement'),
+    ('upsell','Opportunité upsell'),
+    ('anomaly','Anomalie détectée'),
+])
+message        = Text()
+priority       = Selection([('0','Normal'),('1','Important'),('2','Urgent')], default='0')
+state          = Selection([('pending','En attente'),('done','Traitée'),('dismissed','Ignorée')])
+assigned_to    = Many2one('res.users')
+due_date       = Date()
+
+# Méthode cron :
+@api.model
+def _cron_generate_suggestions(self):
+    # 1. Récupère clients sans activité depuis 30j (crm.lead, res.partner)
+    # 2. Vérifie stocks sous seuil (product.product.qty_available < reorder_point)
+    # 3. Détecte devis non relancés depuis 7j (sale.order, state=sent)
+    # 4. Pour chaque cas, appelle res.ia.provider.call_api() pour rédiger le message
+    # 5. Crée les ia.suggestion correspondantes
+    # 6. Poste une note interne dans le chatter de l'enregistrement concerné
+```
+
+## ia.prompt.template  (ia_template.py)
+```python
+name           = Char(required=True)
+template_type  = Selection([
+    ('quotation','Devis'),('email','E-mail client'),
+    ('social','Réseaux sociaux'),('report','Rapport'),
+    ('custom','Personnalisé'),
+])
+language       = Selection([('fr','Français'),('ew','Éwé'),('kbp','Kabiyè'),('auto','Auto-detect')])
+prompt_body    = Text(required=True)                           # avec variables {partner_name}, {product}, etc.
+is_default     = Boolean(default=False)
+usage_count    = Integer(readonly=True)
+``
+
+---
+
+# CONTRÔLEURS
+
+## /web/ia_assistant/chat  (JSON-RPC POST)
+``python
+# Payload entrant :
+{
+  "message": str,          # message utilisateur
+  "res_model": str,        # ex: "sale.order"
+  "res_id": int,           # ID de l'enregistrement courant
+  "thread_id": int,        # ID du mail.thread
+  "language": str,         # 'fr' | 'ew' | 'kbp' | 'auto'
+  "template_id": int|null  # optionnel
+}
+
+# Comportement :
+# 1. Vérifier quota utilisateur → 403 si dépassé
+# 2. Construire context_odoo : lire les champs importants de res_model/res_id
+# 3. Appeler res.ia.provider.call_api()
+# 4. Poster la réponse comme note interne dans mail.thread (subtype_id = note)
+# 5. Retourner la réponse + tokens utilisés
+``
+
+## /ia/whatsapp/webhook  (POST)
+``python
+# Gère les webhooks entrants Meta WhatsApp Business API
+# Vérification du token HMAC-SHA256
+# Extraction du message texte + numéro expéditeur
+# Recherche/création du res.partner par téléphone
+# Création crm.lead si nouveau contact
+# Appel IA pour réponse automatique
+# Envoi réponse via Meta Graph API POST /messages
+# Log dans ia.message.log
+``
+
+---
+
+# COMPOSANTS OWL
+
+## IaButton.js
+``javascript
+// Bouton "✦ IA" injecté dans la barre d'outils du chatter Odoo
+// Props : resModel, resId, threadId
+// Au clic : ouvre IaPanel en overlay latéral
+// Affiche IaQuotaBadge avec tokens restants
+// Utilise useService('rpc') pour appeler /web/ia_assistant/chat
+``
+
+## IaPanel.js
+``javascript
+// Panel latéral (drawer) avec :
+// - Historique de la conversation (bulles de chat stylisées)
+// - Input multilignes avec placeholder adapté à la langue détectée
+// - Sélecteur de template (ia.prompt.template)
+// - Bouton "Insérer dans le chatter" pour poster la réponse comme message
+// - Indicateur de loading (streaming simulé avec dots)
+// - Affichage du coût estimé en tokens
+``
+
+---
+
+# CONFIGURATION (res.config.settings)
+
+Ajouter dans la vue Settings Odoo un groupe "Assistant IA" avec :
+- Choix du provider par défaut (Many2one → res.ia.provider)
+- Quota global par défaut (Integer)
+- Activation WhatsApp webhook (Boolean + champ token HMAC)
+- URL de callback WhatsApp (Char, readonly, calculée depuis base_url)
+- Modèles Odoo activés pour l'IA (Many2many → ir.model, filtré sur modèles avec mail.thread)
+- Langue par défaut (Selection FR/EW/KBP/Auto)
+
+---
+
+# DONNÉES INITIALES (ia_template_data.xml)
+
+Créer les templates suivants prêts à l'emploi :
+1. **Relance devis** (fr) — "Rédigez un e-mail de relance poli pour le devis {quotation_name} adressé à {partner_name}..."
+2. **Confirmation commande** (fr) — message de confirmation chaleureux
+3. **Rapport ventes hebdo** (fr) — résumé des ventes de la semaine pour {user_name}
+4. **Alerte stock** (fr) — notification réapprovisionnement pour {product_name}
+5. **Post LinkedIn** (fr) — annonce produit/service depuis Odoo
+6. **Relance devis** (ew) — version éwé du template 1
+7. **Relance devis** (kbp) — version kabiyè du template 1
+
+---
+
+# SÉCURITÉ
+
+``csv
+# ir.model.access.csv
+ia_user  → res.ia.provider : read only
+ia_manager → res.ia.provider : CRUD
+ia_user → ia.message.log : read
+ia_manager → ia.message.log : CRUD
+ia_user → ia.suggestion : read, write (state)
+ia_manager → ia.suggestion : CRUD
+ia_user → ia.prompt.template : read
+ia_manager → ia.prompt.template : CRUD
+ia_user → res.ia.quota : read (own only → ir.rule)
+ia_admin → res.ia.quota : CRUD
+```
+
+Règle d'accès (ir.rule) :
+- Un ia_user ne voit que son propre res.ia.quota et ses propres ia.message.log 
+- Un ia_manager voit tout dans son département
+- Un ia_admin voit tout
+
+---
+
+# PUBLICATION apps.odoo.com — CHECKLIST À RESPECTER
+
+1. __manifest__.py doit contenir :
+   - "license": "LGPL-3" 
+   - "version": "19.0.1.0.0" 
+   - "author": "À compléter" 
+   - "website": "https://github.com/..." 
+   - "images": ["static/description/banner.png"]   ← créer un placeholder SVG 1200×630
+   - "price": 0  et  "currency": "EUR"  (module gratuit)
+   - "installable": True, "application": True, "auto_install": False 
+
+2. Créer static/description/index.html avec :
+   - Screenshot UI du chatter avec le bouton IA
+   - Description courte (< 120 caractères) et longue
+   - Section "Configuration" et "Supported Languages"
+
+3. Ajouter static/description/icon.png (placeholder 128×128)
+
+4. Aucun ir.actions.act_url vers des ressources externes dans les données XML
+
+5. Le module doit s'installer sans erreur sur une base Odoo 17 vierge avec :
+```bash
+   odoo-bin -d test_db -i module_ia_assistant --stop-after-init --log-level=warn
+``
+
+6. Passer le linter officiel avant soumission :
+``bash
+   pip install odoo-pre-commit-hooks
+   pre-commit run --all-files
+``
+
+---
+
+# THIRD-PARTY SERVICES & CREDENTIALS NÉCESSAIRES
+
+| Service | Usage | Comment l'obtenir |
+|---|---|---|
+| **Anthropic Claude API** | Provider IA principal | console.anthropic.com → API Keys |
+| **OpenAI GPT-4o** | Provider IA alternatif | platform.openai.com → API Keys |
+| **Meta WhatsApp Business API** | Chatbot WhatsApp | developers.facebook.com → App → WhatsApp |
+| **Meta Webhook Verify Token** | Sécurité webhook | Défini librement, entré dans Settings Odoo |
+
+Variables d'environnement attendues (pour le dev local) :
+``bash
+ANTHROPIC_API_KEY=sk-ant-...
+OPENAI_API_KEY=sk-...
+WHATSAPP_TOKEN=...
+WHATSAPP_PHONE_ID=...
+META_VERIFY_TOKEN=...
+```
+
+---
+
+# ORDRE D'EXÉCUTION RECOMMANDÉ
+
+1. Générer l'arborescence complète avec tous les fichiers vides commentés
+2. Implémenter ia_provider.py + call_api() avec gestion d'erreurs et retry
+3. Implémenter ia_quota.py + règles de sécurité
+4. Implémenter le contrôleur /web/ia_assistant/chat 
+5. Créer IaButton.js + IaPanel.js (OWL) et les injecter dans le chatter
+6. Implémenter ia_suggestion.py + cron
+7. Implémenter whatsapp_webhook.py 
+8. Ajouter les templates, vues, menus, settings
+9. Écrire les tests
+10. Générer les fichiers i18n (.po)
+11. Vérifier la checklist apps.odoo.com
+
+Pose des questions d'eclaircissement pour mieux comprendre
+
+
+
+
+le code existant dans ce dossier de travail vient du résultat de ce prompt. Analyse les ecarts et dis moi et prends la main sur le projet pour qu'on puisse le compléter. Pose des questions, fais des suggestions, propose des enhacements pour rendre le module très utile

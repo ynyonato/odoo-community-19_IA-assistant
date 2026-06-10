@@ -1,0 +1,842 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* module_ia_assistant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: ynyonato@gmail.com\n"
+"POT-Creation-Date: 2026-06-10 10:00+0000\n"
+"PO-Revision-Date: 2026-06-10 10:00+0000\n"
+"Last-Translator: Yawo T. A. NYONATO\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: module_ia_assistant
+#: model:ir.module.module,summary:module_ia_assistant
+msgid "Assistant IA conversationnel intégré au chatter Odoo"
+msgstr "Assistant IA conversationnel intégré au chatter Odoo"
+
+#. module: module_ia_assistant
+#: model:ir.module.module,description:module_ia_assistant
+msgid ""
+"Assistant IA pour TPME — intégration chatter Odoo\n"
+"=================================================\n"
+"Expose un assistant IA conversationnel dans le chatter, connecté à\n"
+"Anthropic Claude, OpenAI GPT-4o, Google Gemini et/ou DeepSeek.\n"
+"Mode hors-ligne via Ollama inclus.\n"
+"\n"
+"Langues : Français, Éwé, Kabiyè."
+msgstr ""
+"Assistant IA pour TPME — intégration chatter Odoo\n"
+"=================================================\n"
+"Expose un assistant IA conversationnel dans le chatter, connecté à\n"
+"Anthropic Claude, OpenAI GPT-4o, Google Gemini et/ou DeepSeek.\n"
+"Mode hors-ligne via Ollama inclus.\n"
+"\n"
+"Langues : Français, Éwé, Kabiyè."
+
+#. module: module_ia_assistant
+#: model:res.groups,name:module_ia_assistant.group_ia_user
+msgid "IA User"
+msgstr "Utilisateur IA"
+
+#. module: module_ia_assistant
+#: model:res.groups,comment:module_ia_assistant.group_ia_user
+msgid "Utilise l'assistant IA dans le chatter."
+msgstr "Utilise l'assistant IA dans le chatter."
+
+#. module: module_ia_assistant
+#: model:res.groups,name:module_ia_assistant.group_ia_manager
+msgid "IA Manager"
+msgstr "Gestionnaire IA"
+
+#. module: module_ia_assistant
+#: model:res.groups,comment:module_ia_assistant.group_ia_manager
+msgid "Gère les templates, logs et suggestions IA."
+msgstr "Gère les templates, logs et suggestions IA."
+
+#. module: module_ia_assistant
+#: model:res.groups,name:module_ia_assistant.group_ia_admin
+msgid "IA Admin"
+msgstr "Administrateur IA"
+
+#. module: module_ia_assistant
+#: model:res.groups,comment:module_ia_assistant.group_ia_admin
+msgid "Configure les fournisseurs IA et les quotas."
+msgstr "Configure les fournisseurs IA et les quotas."
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_res_ia_provider
+msgid "Fournisseur IA"
+msgstr "Fournisseur IA"
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_res_ia_quota
+msgid "Quota IA"
+msgstr "Quota IA"
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_message_log
+msgid "Journal des messages IA"
+msgstr "Journal des messages IA"
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_prompt_template
+msgid "Modèle de prompt IA"
+msgstr "Modèle de prompt IA"
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_suggestion
+msgid "Suggestion proactive IA"
+msgstr "Suggestion proactive IA"
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_response_cache
+msgid "Cache des réponses IA"
+msgstr "Cache des réponses IA"
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_compose_wizard
+msgid "Assistant de composition IA"
+msgstr "Assistant de composition IA"
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_res_ia_provider
+msgid "Fournisseurs IA"
+msgstr "Fournisseurs IA"
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_res_ia_quota
+msgid "Quotas IA"
+msgstr "Quotas IA"
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_ia_message_log
+msgid "Journal IA"
+msgstr "Journal IA"
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_ia_prompt_template
+msgid "Modèles de prompt"
+msgstr "Modèles de prompt"
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_ia_suggestion
+msgid "Suggestions IA"
+msgstr "Suggestions IA"
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_ia_compose_wizard
+msgid "Assistant IA — Composer"
+msgstr "Assistant IA — Composer"
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_assistant_root
+msgid "Assistant IA"
+msgstr "Assistant IA"
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_assistant_config
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_provider
+msgid "Fournisseurs IA"
+msgstr "Fournisseurs IA"
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_quota
+msgid "Quotas"
+msgstr "Quotas"
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_templates
+msgid "Modèles de prompt"
+msgstr "Modèles de prompt"
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_message_log
+msgid "Journal des appels"
+msgstr "Journal des appels"
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_suggestion
+msgid "Suggestions"
+msgstr "Suggestions"
+
+#. module: module_ia_assistant
+#: model:ir.cron,name:module_ia_assistant.ia_cron_generate_suggestions
+msgid "Assistant IA : Génération de suggestions proactives"
+msgstr "Assistant IA : Génération de suggestions proactives"
+
+#. module: module_ia_assistant
+#: model:ir.cron,name:module_ia_assistant.ia_cron_clear_cache
+msgid "Assistant IA : Nettoyage du cache de réponses"
+msgstr "Assistant IA : Nettoyage du cache de réponses"
+
+# ------------------------------- ia_provider.py -------------------------------
+msgid "Provider IA"
+msgstr "Fournisseur IA"
+
+msgid "Tu es un assistant professionnel intégré à Odoo. Réponds de façon concise, utile et adaptée au contexte métier fourni. Langues supportées : français, éwé, kabiyè."
+msgstr "Tu es un assistant professionnel intégré à Odoo. Réponds de façon concise, utile et adaptée au contexte métier fourni. Langues supportées : français, éwé, kabiyè."
+
+#, python-format
+msgid "Aucune clé API configurée pour le fournisseur %s."
+msgstr "Aucune clé API configurée pour le fournisseur %s."
+
+#, python-format
+msgid "La bibliothèque google-genai est requise pour Gemini. Installez-la : pip install google-genai"
+msgstr "La bibliothèque google-genai est requise pour Gemini. Installez-la : pip install google-genai"
+
+#, python-format
+msgid "Le fournisseur IA « %s » est inactif."
+msgstr "Le fournisseur IA « %s » est inactif."
+
+#, python-format
+msgid "Fournisseur IA non supporté : %s"
+msgstr "Fournisseur IA non supporté : %s"
+
+#, python-format
+msgid "Ollama injoignable. Vérifiez que le service est lancé sur %s."
+msgstr "Ollama injoignable. Vérifiez que le service est lancé sur %s."
+
+msgid "Connexion réussie"
+msgstr "Connexion réussie"
+
+#, python-format
+msgid "Latence : %s ms — Modèle : %s"
+msgstr "Latence : %s ms — Modèle : %s"
+
+msgid "Échec de connexion"
+msgstr "Échec de connexion"
+
+msgid "Erreur inconnue"
+msgstr "Erreur inconnue"
+
+msgid "La clé API est obligatoire pour ce fournisseur."
+msgstr "La clé API est obligatoire pour ce fournisseur."
+
+# ------------------------------- ia_quota.py -------------------------------
+#, python-format
+msgid "Quota IA dépassé (%s / %s tokens). Contactez votre administrateur."
+msgstr "Quota IA dépassé (%s / %s tokens). Contactez votre administrateur."
+
+msgid "Un seul quota IA par utilisateur."
+msgstr "Un seul quota IA par utilisateur."
+
+# ------------------------------- ia_suggestion.py -------------------------------
+#, python-format
+msgid "[Suggestion IA — %(type)s]\n%(message)s"
+msgstr "[Suggestion IA — %(type)s]\n%(message)s"
+
+msgid ""
+"Rédige un message de relance poli pour le client {partner_name} "
+"(dernière activité il y a plus de 30 jours). Propose nos services, "
+"demande si tout va bien. Ton professionnel et chaleureux. "
+"80 mots maximum. Signé : l'équipe commerciale."
+msgstr ""
+"Rédige un message de relance poli pour le client {partner_name} "
+"(dernière activité il y a plus de 30 jours). Propose nos services, "
+"demande si tout va bien. Ton professionnel et chaleureux. "
+"80 mots maximum. Signé : l'équipe commerciale."
+
+msgid ""
+"Rédige une alerte de réapprovisionnement pour le produit {product_name} "
+"(stock actuel : {qty_available}). Indique l'urgence et recommande "
+"une commande fournisseur. 60 mots maximum."
+msgstr ""
+"Rédige une alerte de réapprovisionnement pour le produit {product_name} "
+"(stock actuel : {qty_available}). Indique l'urgence et recommande "
+"une commande fournisseur. 60 mots maximum."
+
+msgid ""
+"Rédige un e-mail de relance poli pour le devis {quotation_name} "
+"du client {partner_name}. Rappelle le montant, propose un appel "
+"pour répondre aux questions. Ton professionnel. 80 mots maximum."
+msgstr ""
+"Rédige un e-mail de relance poli pour le devis {quotation_name} "
+"du client {partner_name}. Rappelle le montant, propose un appel "
+"pour répondre aux questions. Ton professionnel. 80 mots maximum."
+
+# ------------------------------- ia_crypto.py -------------------------------
+msgid ""
+"La bibliothèque Python « cryptography » est requise pour chiffrer les clés API. "
+"Installez-la via pip : pip install cryptography"
+msgstr ""
+"La bibliothèque Python « cryptography » est requise pour chiffrer les clés API. "
+"Installez-la via pip : pip install cryptography"
+
+# ------------------------------- controllers/main.py -------------------------------
+msgid "Réponds en français."
+msgstr "Réponds en français."
+
+msgid "Ŋlɔɖo ɖe Eʋegbe me."
+msgstr "Ŋlɔɖo ɖe Eʋegbe me."
+
+msgid "Ŋmaɖoɖo sʋʋŋʋ na Kabɩyɛ."
+msgstr "Ŋmaɖoɖo sʋʋŋʋ na Kabɩyɛ."
+
+msgid "Détecte la langue de l'utilisateur et réponds dans la même langue (français, éwé ou kabiyè de préférence)."
+msgstr "Détecte la langue de l'utilisateur et réponds dans la même langue (français, éwé ou kabiyè de préférence)."
+
+#, python-format
+msgid "L'assistant IA n'est pas activé pour le modèle %s."
+msgstr "L'assistant IA n'est pas activé pour le modèle %s."
+
+msgid "Enregistrement introuvable."
+msgstr "Enregistrement introuvable."
+
+msgid "Quota IA dépassé"
+msgstr "Quota IA dépassé"
+
+msgid "Quota IA dépassé. Tokens restants : 0"
+msgstr "Quota IA dépassé. Tokens restants : 0"
+
+msgid "Aucun fournisseur IA actif configuré."
+msgstr "Aucun fournisseur IA actif configuré."
+
+msgid "Quota IA dépassé après cet appel."
+msgstr "Quota IA dépassé après cet appel."
+
+#, python-format
+msgid "[IA Assistant]\n%s"
+msgstr "[IA Assistant]\n%s"
+
+# ------------------------------- controllers/whatsapp_webhook.py -------------------------------
+#, python-format
+msgid "Contact WhatsApp %s"
+msgstr "Contact WhatsApp %s"
+
+#, python-format
+msgid "WhatsApp — %s"
+msgstr "WhatsApp — %s"
+
+msgid "WhatsApp configuration incomplete. Set phone_id and token in IA Assistant settings."
+msgstr "Configuration WhatsApp incomplète. Définissez phone_id et token dans les paramètres IA Assistant."
+
+msgid ""
+"Tu réponds à un message WhatsApp. Ton client est {partner_name}. "
+"Sois concis, chaleureux et professionnel. "
+"150 mots maximum. Langue : français."
+msgstr ""
+"Tu réponds à un message WhatsApp. Ton client est {partner_name}. "
+"Sois concis, chaleureux et professionnel. "
+"150 mots maximum. Langue : français."
+
+#, python-format
+msgid ""
+"[WhatsApp — %(phone)s]\n"
+"➡️ %(in_msg)s\n"
+"\n"
+"⬅️ IA: %(response)s"
+msgstr ""
+"[WhatsApp — %(phone)s]\n"
+"➡️ %(in_msg)s\n"
+"\n"
+"⬅️ IA: %(response)s"
+
+# ------------------------------- wizard/ia_compose_wizard.py -------------------------------
+msgid "Aucun fournisseur IA actif."
+msgstr "Aucun fournisseur IA actif."
+
+msgid "Veuillez saisir une instruction ou sélectionner un modèle."
+msgstr "Veuillez saisir une instruction ou sélectionner un modèle."
+
+#, python-format
+msgid "Erreur lors de la génération : %s"
+msgstr "Erreur lors de la génération : %s"
+
+msgid "Ce modèle ne supporte pas le chatter."
+msgstr "Ce modèle ne supporte pas le chatter."
+
+msgid "Généré par IA Assistant"
+msgstr "Généré par IA Assistant"
+
+msgid "Texte copié"
+msgstr "Texte copié"
+
+msgid "Le texte généré a été copié dans le presse-papier."
+msgstr "Le texte généré a été copié dans le presse-papier."
+
+# ------------------------------- Champs & vues -------------------------------
+msgid "Nom"
+msgstr "Nom"
+
+msgid "Fournisseur"
+msgstr "Fournisseur"
+
+msgid "Clé API"
+msgstr "Clé API"
+
+msgid "Clé API (masquée)"
+msgstr "Clé API (masquée)"
+
+msgid "Modèle"
+msgstr "Modèle"
+
+msgid "Tokens max."
+msgstr "Tokens max."
+
+msgid "Température"
+msgstr "Température"
+
+msgid "Actif"
+msgstr "Actif"
+
+msgid "Timeout (s)"
+msgstr "Timeout (s)"
+
+msgid "Prompt système"
+msgstr "Prompt système"
+
+msgid "Prix entrée ($/M tokens)"
+msgstr "Prix entrée ($/M tokens)"
+
+msgid "Prix sortie ($/M tokens)"
+msgstr "Prix sortie ($/M tokens)"
+
+msgid "Séquence"
+msgstr "Séquence"
+
+msgid "Tarif en dollars US par million de tokens en entrée."
+msgstr "Tarif en dollars US par million de tokens en entrée."
+
+msgid "Tarif en dollars US par million de tokens en sortie."
+msgstr "Tarif en dollars US par million de tokens en sortie."
+
+msgid "Utilisateur"
+msgstr "Utilisateur"
+
+msgid "Département"
+msgstr "Département"
+
+msgid "Tokens utilisés"
+msgstr "Tokens utilisés"
+
+msgid "Limite de tokens"
+msgstr "Limite de tokens"
+
+msgid "Période"
+msgstr "Période"
+
+msgid "Prochaine réinitialisation"
+msgstr "Prochaine réinitialisation"
+
+msgid "Quota dépassé"
+msgstr "Quota dépassé"
+
+msgid "Tokens restants"
+msgstr "Tokens restants"
+
+msgid "Modèle source"
+msgstr "Modèle source"
+
+msgid "ID source"
+msgstr "ID source"
+
+msgid "Tokens prompt"
+msgstr "Tokens prompt"
+
+msgid "Tokens complétion"
+msgstr "Tokens complétion"
+
+msgid "Tokens total"
+msgstr "Tokens total"
+
+msgid "Coût (USD)"
+msgstr "Coût (USD)"
+
+msgid "Temps de réponse (ms)"
+msgstr "Temps de réponse (ms)"
+
+msgid "Statut"
+msgstr "Statut"
+
+msgid "Message d'erreur"
+msgstr "Message d'erreur"
+
+msgid "Langue détectée"
+msgstr "Langue détectée"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Langue"
+msgstr "Langue"
+
+msgid "Corps du prompt"
+msgstr "Corps du prompt"
+
+msgid "Par défaut"
+msgstr "Par défaut"
+
+msgid "Utilisations"
+msgstr "Utilisations"
+
+msgid "Enregistrement"
+msgstr "Enregistrement"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Priorité"
+msgstr "Priorité"
+
+msgid "État"
+msgstr "État"
+
+msgid "Assigné à"
+msgstr "Assigné à"
+
+msgid "Échéance"
+msgstr "Échéance"
+
+msgid "Appel IA associé"
+msgstr "Appel IA associé"
+
+msgid "Clé de cache"
+msgstr "Clé de cache"
+
+msgid "Hash du prompt"
+msgstr "Hash du prompt"
+
+msgid "Réponse"
+msgstr "Réponse"
+
+msgid "Mis en cache"
+msgstr "Mis en cache"
+
+msgid "Accès"
+msgstr "Accès"
+
+msgid "Instruction complémentaire"
+msgstr "Instruction complémentaire"
+
+msgid "Langue de réponse"
+msgstr "Langue de réponse"
+
+msgid "Texte généré"
+msgstr "Texte généré"
+
+# ------------------------------- Sélections -------------------------------
+msgid "Anthropic Claude"
+msgstr "Anthropic Claude"
+
+msgid "OpenAI GPT-4o"
+msgstr "OpenAI GPT-4o"
+
+msgid "DeepSeek"
+msgstr "DeepSeek"
+
+msgid "Google Gemini"
+msgstr "Google Gemini"
+
+msgid "Ollama (local / hors-ligne)"
+msgstr "Ollama (local / hors-ligne)"
+
+msgid "Jour"
+msgstr "Jour"
+
+msgid "Semaine"
+msgstr "Semaine"
+
+msgid "Mois"
+msgstr "Mois"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Erreur"
+msgstr "Erreur"
+
+msgid "Devis"
+msgstr "Devis"
+
+msgid "E-mail client"
+msgstr "E-mail client"
+
+msgid "Réseaux sociaux"
+msgstr "Réseaux sociaux"
+
+msgid "Rapport"
+msgstr "Rapport"
+
+msgid "Personnalisé"
+msgstr "Personnalisé"
+
+msgid "Français"
+msgstr "Français"
+
+msgid "Éwé"
+msgstr "Éwé"
+
+msgid "Kabiyè"
+msgstr "Kabiyè"
+
+msgid "Auto-détection"
+msgstr "Auto-détection"
+
+msgid "Relance client"
+msgstr "Relance client"
+
+msgid "Réapprovisionnement"
+msgstr "Réapprovisionnement"
+
+msgid "Opportunité upsell"
+msgstr "Opportunité upsell"
+
+msgid "Anomalie détectée"
+msgstr "Anomalie détectée"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Important"
+msgstr "Important"
+
+msgid "Urgent"
+msgstr "Urgent"
+
+msgid "En attente"
+msgstr "En attente"
+
+msgid "Traitée"
+msgstr "Traitée"
+
+msgid "Ignorée"
+msgstr "Ignorée"
+
+msgid "Saisie"
+msgstr "Saisie"
+
+msgid "Génération en cours…"
+msgstr "Génération en cours…"
+
+msgid "Aperçu"
+msgstr "Aperçu"
+
+msgid "Terminé"
+msgstr "Terminé"
+
+# ------------------------------- Vues XML -------------------------------
+msgid "Tester la connexion"
+msgstr "Tester la connexion"
+
+msgid "Inactif"
+msgstr "Inactif"
+
+msgid "Tarification (USD / million de tokens)"
+msgstr "Tarification (USD / million de tokens)"
+
+msgid "Appliquer"
+msgstr "Appliquer"
+
+msgid "Ignorer"
+msgstr "Ignorer"
+
+msgid "Rouvrir"
+msgstr "Rouvrir"
+
+msgid "Enregistrement concerné"
+msgstr "Enregistrement concerné"
+
+msgid "Message généré par l'IA"
+msgstr "Message généré par l'IA"
+
+msgid "— Aucun (saisie libre) —"
+msgstr "— Aucun (saisie libre) —"
+
+msgid "Décrivez ce que l'IA doit rédiger…"
+msgstr "Décrivez ce que l'IA doit rédiger…"
+
+msgid "L'assistant IA rédige votre texte…"
+msgstr "L'assistant IA rédige votre texte…"
+
+msgid "Texte généré par l'IA…"
+msgstr "Texte généré par l'IA…"
+
+msgid "Texte publié avec succès."
+msgstr "Texte publié avec succès."
+
+msgid "Générer"
+msgstr "Générer"
+
+msgid "Poster dans le chatter"
+msgstr "Poster dans le chatter"
+
+msgid "Envoyer par e-mail"
+msgstr "Envoyer par e-mail"
+
+msgid "← Modifier"
+msgstr "← Modifier"
+
+msgid "Fermer"
+msgstr "Fermer"
+
+msgid "Utilisez {partner_name}, {quotation_name}, etc."
+msgstr "Utilisez {partner_name}, {quotation_name}, etc."
+
+msgid "Fournisseur par défaut"
+msgstr "Fournisseur par défaut"
+
+msgid "Fournisseur IA utilisé pour le chatter et les automatisations."
+msgstr "Fournisseur IA utilisé pour le chatter et les automatisations."
+
+msgid "Quota par défaut"
+msgstr "Quota par défaut"
+
+msgid "Nombre de tokens alloués par utilisateur à chaque période."
+msgstr "Nombre de tokens alloués par utilisateur à chaque période."
+
+msgid "Langue par défaut"
+msgstr "Langue par défaut"
+
+msgid "Modèles activés"
+msgstr "Modèles activés"
+
+msgid "L'assistant IA n'apparaît que sur les modèles cochés ici."
+msgstr "L'assistant IA n'apparaît que sur les modèles cochés ici."
+
+msgid "Activer WhatsApp"
+msgstr "Activer WhatsApp"
+
+msgid "Activer le chatbot IA via le webhook Meta WhatsApp Business API."
+msgstr "Activer le chatbot IA via le webhook Meta WhatsApp Business API."
+
+msgid "Token de vérification"
+msgstr "Token de vérification"
+
+msgid "Token librement défini, saisi dans la config Meta App."
+msgstr "Token librement défini, saisi dans la config Meta App."
+
+msgid "App Secret (HMAC)"
+msgstr "App Secret (HMAC)"
+
+msgid "Clé secrète de l'app Meta pour vérifier les signatures."
+msgstr "Clé secrète de l'app Meta pour vérifier les signatures."
+
+msgid "Phone Number ID"
+msgstr "Phone Number ID"
+
+msgid "Token d'accès"
+msgstr "Token d'accès"
+
+msgid "URL du webhook"
+msgstr "URL du webhook"
+
+msgid "Collez cette URL dans la configuration du webhook Meta."
+msgstr "Collez cette URL dans la configuration du webhook Meta."
+
+msgid "✦ Assistant IA"
+msgstr "✦ Assistant IA"
+
+msgid "Ouvrir l'assistant IA — rédaction automatique"
+msgstr "Ouvrir l'assistant IA — rédaction automatique"
+
+msgid "Fournisseur IA par défaut"
+msgstr "Fournisseur IA par défaut"
+
+msgid "Quota global par défaut (tokens)"
+msgstr "Quota global par défaut (tokens)"
+
+msgid "Langue IA par défaut"
+msgstr "Langue IA par défaut"
+
+msgid "Modèles Odoo activés pour l'IA"
+msgstr "Modèles Odoo activés pour l'IA"
+
+msgid "Activer le chatbot WhatsApp"
+msgstr "Activer le chatbot WhatsApp"
+
+msgid "Token de vérification webhook"
+msgstr "Token de vérification webhook"
+
+msgid "WhatsApp Phone Number ID"
+msgstr "WhatsApp Phone Number ID"
+
+msgid "Token d'accès WhatsApp"
+msgstr "Token d'accès WhatsApp"
+
+# JS / OWL strings (hardcoded in templates)
+msgid "Envoyer"
+msgstr "Envoyer"
+
+msgid "Insérer dans le chatter"
+msgstr "Insérer dans le chatter"
+
+msgid "Posez votre question à l'assistant IA…"
+msgstr "Posez votre question à l'assistant IA…"
+
+msgid "Réflexion"
+msgstr "Réflexion"
+
+msgid "Erreur de communication avec l'assistant IA."
+msgstr "Erreur de communication avec l'assistant IA."
+
+msgid "Réponse insérée dans le chatter."
+msgstr "Réponse insérée dans le chatter."
+
+msgid "Copier"
+msgstr "Copier"
+
+msgid "Tokens restants : "
+msgstr "Tokens restants : "
+
+msgid "Aucun fournisseur IA n'a pu répondre. Vérifiez vos connexions."
+msgstr "Aucun fournisseur IA n'a pu répondre. Vérifiez vos connexions."
+
+msgid "L'assistant n'a pas pu générer de réponse. Réessayez."
+msgstr "L'assistant n'a pas pu générer de réponse. Réessayez."
+
+msgid "Je n'ai pas pu répondre avec ma source principale. Je consulte une source externe…"
+msgstr "Je n'ai pas pu répondre avec ma source principale. Je consulte une source externe…"
+
+msgid "Ouvrir l'assistant IA"
+msgstr "Ouvrir l'assistant IA"
+
+msgid "— Modèle de prompt —"
+msgstr "— Modèle de prompt —"
+
+msgid "Fournisseur de secours"
+msgstr "Fournisseur de secours"
+
+msgid "Utilisé automatiquement si le fournisseur principal échoue."
+msgstr "Utilisé automatiquement si le fournisseur principal échoue."
+
+# Nouvelles chaînes — templates difficultés quotidiennes
+msgid "🔧 Erreur technique"
+msgstr "🔧 Erreur technique"
+
+msgid "🚧 Je suis bloqué(e)"
+msgstr "🚧 Je suis bloqué(e)"
+
+msgid "🧭 Où trouver…"
+msgstr "🧭 Où trouver…"
+
+msgid "⚡ Astuce & raccourci"
+msgstr "⚡ Astuce & raccourci"
+
+msgid "📋 À quoi sert ce champ ?"
+msgstr "📋 À quoi sert ce champ ?"
+
+msgid "📝 Procédure pas à pas"
+msgstr "📝 Procédure pas à pas"
+
+msgid "📥 Importer / Exporter"
+msgstr "📥 Importer / Exporter"
+
+msgid "✉️ Relance devis"
+msgstr "✉️ Relance devis"
+
+msgid "✉️ Relance devis (Éwé)"
+msgstr "✉️ Relance devis (Éwé)"
+
+msgid "✉️ Relance devis (Kabiyè)"
+msgstr "✉️ Relance devis (Kabiyè)"

@@ -1,0 +1,768 @@
+# Translation — Kabiyè (Togo) / module_ia_assistant
+# Traduit par Yawo T. A. NYONATO
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: ynyonato@gmail.com\n"
+"POT-Creation-Date: 2026-06-10 10:00+0000\n"
+"PO-Revision-Date: 2026-06-10 10:00+0000\n"
+"Last-Translator: Yawo T. A. NYONATO\n"
+"Language-Team: Kabiyè\n"
+"Language: kbp_TG\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: module_ia_assistant
+msgid "Assistant IA conversationnel intégré au chatter Odoo"
+msgstr "IA ñɔɔtʋ nɩʋ ŋɔbʋʋ tɔm Odoo ta"
+
+#. module: module_ia_assistant
+msgid ""
+"Assistant IA pour TPME — intégration chatter Odoo\n"
+"=================================================\n"
+"Expose un assistant IA conversationnel dans le chatter, connecté à\n"
+"Anthropic Claude, OpenAI GPT-4o, Google Gemini et/ou DeepSeek.\n"
+"Mode hors-ligne via Ollama inclus.\n"
+"\n"
+"Langues : Français, Éwé, Kabiyè."
+msgstr ""
+"IA ñɔɔtʋ TPME yɔɔ — ŋɔbʋʋ Odoo chatter taa\n"
+"===============================================\n"
+"IA ñɔɔtʋ chatter taa, Anthropic Claude, OpenAI GPT-4o,\n"
+"Google Gemini nɛ DeepSeek pɩtɩŋa. Ollama sʋʋŋʋ ɖɔɖɔ.\n"
+"\n"
+"Kʋnʋmɩŋ : Franɩsɩ, Ɛʋɛ, Kabɩyɛ."
+
+msgid "IA User"
+msgstr "IA Labɩnʋ"
+
+msgid "Utilise l'assistant IA dans le chatter."
+msgstr "Labɩnɩ IA ñɔɔtʋ nɩʋ chatter taa."
+
+msgid "IA Manager"
+msgstr "IA Ñʋʋdʋyʋ"
+
+msgid "Gère les templates, logs et suggestions IA."
+msgstr "Cɔnɩ IA templates, logs nɛ suggestions yɔɔ."
+
+msgid "IA Admin"
+msgstr "IA Ñʋʋdʋsɩ"
+
+msgid "Configure les fournisseurs IA et les quotas."
+msgstr "Mabɩ IA tɩnʋ nɛ taɣya yɔɔ."
+
+msgid "Fournisseur IA"
+msgstr "IA Tɩnʋ"
+
+msgid "Quota IA"
+msgstr "IA Taaɖʋʋ"
+
+msgid "Journal des messages IA"
+msgstr "IA Tɔm kpɛlɛkʋ takayaɣ"
+
+msgid "Modèle de prompt IA"
+msgstr "IA Tɔm kpɛlɛkʋ nɛ"
+
+msgid "Suggestion proactive IA"
+msgstr "IA Ñʋʋdʋ"
+
+msgid "Cache des réponses IA"
+msgstr "IA Ñʋʋdʋ ɖɩtʋ"
+
+msgid "Assistant de composition IA"
+msgstr "IA Maɖʋʋ ñɔɔtʋ"
+
+msgid "Fournisseurs IA"
+msgstr "IA Tɩnʋ"
+
+msgid "Quotas IA"
+msgstr "IA Taaɖa"
+
+msgid "Journal IA"
+msgstr "IA Takayaɣ"
+
+msgid "Modèles de prompt"
+msgstr "Tɔm Kpɛlɛkʋ Nɛ"
+
+msgid "Suggestions IA"
+msgstr "IA Ñʋʋda"
+
+msgid "Assistant IA — Composer"
+msgstr "IA Ñɔɔtʋ — Maɖʋʋ"
+
+msgid "Assistant IA"
+msgstr "IA Ñɔɔtʋ"
+
+msgid "Configuration"
+msgstr "Mabʋtʋ"
+
+msgid "Quotas"
+msgstr "Taaɖa"
+
+msgid "Journal des appels"
+msgstr "Yaʋ Takayaɣ"
+
+msgid "Suggestions"
+msgstr "Ñʋʋda"
+
+msgid "Assistant IA : Génération de suggestions proactives"
+msgstr "IA Ñɔɔtʋ : Ñʋʋda labʋ"
+
+msgid "Assistant IA : Nettoyage du cache de réponses"
+msgstr "IA Ñɔɔtʋ : Ñʋʋdʋ ɖɩtʋ yɔɔ cɔnʋʋ"
+
+msgid "Provider IA"
+msgstr "IA Tɩnʋ"
+
+msgid "Tu es un assistant professionnel intégré à Odoo. Réponds de façon concise, utile et adaptée au contexte métier fourni. Langues supportées : français, éwé, kabiyè."
+msgstr "Ŋkɛ Odoo taa tʋm yɔɔ cɔnayʋ. Cosi tʋm nɛ pɩcɛyɩ. Kʋnʋmɩŋ : Franɩsɩ, Ɛʋɛ, Kabɩyɛ."
+
+#, python-format
+msgid "Aucune clé API configurée pour le fournisseur %s."
+msgstr "API saɣ kpakɩya tʋm taa fɛyɩ %s yɔɔ."
+
+#, python-format
+msgid "La bibliothèque google-genai est requise pour Gemini. Installez-la : pip install google-genai"
+msgstr "Google-genai takayaɣ pɩzɩyɛ Gemini yɔɔ. Sɩŋɩ-ɖɩ : pip install google-genai"
+
+#, python-format
+msgid "Le fournisseur IA « %s » est inactif."
+msgstr "IA Tɩnʋ « %s » fɛyɩ tʋma."
+
+#, python-format
+msgid "Fournisseur IA non supporté : %s"
+msgstr "IA Tɩnʋ pɩtɩŋa fɛyɩ : %s"
+
+#, python-format
+msgid "Ollama injoignable. Vérifiez que le service est lancé sur %s."
+msgstr "Ollama fɛyɩ kadɩnaʋ. Cɔnɩ nɛ ŋna se tʋma ɖʋwaɣ %s yɔɔ."
+
+msgid "Connexion réussie"
+msgstr "Kadɩnaʋ ɖɔɖɔ"
+
+#, python-format
+msgid "Latence : %s ms — Modèle : %s"
+msgstr "Tɛm alafɩyaɣ : %s ms — Nɛ : %s"
+
+msgid "Échec de connexion"
+msgstr "Kadɩnaʋ fɛyɩ"
+
+msgid "Erreur inconnue"
+msgstr "Tʋm kɩdɛkɛdɩyɛ"
+
+msgid "La clé API est obligatoire pour ce fournisseur."
+msgstr "API saɣ kpakɩya pɩzɩyɛ tɩnʋ kʋnɛ yɔɔ."
+
+#, python-format
+msgid "Quota IA dépassé (%s / %s tokens). Contactez votre administrateur."
+msgstr "IA Taaɖʋʋ tɩŋa (%s / %s tokens). Yɔɔdɩ nɛ ñʋʋdʋsɩ."
+
+msgid "Un seul quota IA par utilisateur."
+msgstr "IA Taaɖʋʋ kʋɖʋm labɩnʋ kʋɖʋm yɔɔ."
+
+#, python-format
+msgid "[Suggestion IA — %(type)s]\n%(message)s"
+msgstr "[IA Ñʋʋdʋ — %(type)s]\n%(message)s"
+
+msgid ""
+"Rédige un message de relance poli pour le client {partner_name} "
+"(dernière activité il y a plus de 30 jours). Propose nos services, "
+"demande si tout va bien. Ton professionnel et chaleureux. "
+"80 mots maximum. Signé : l'équipe commerciale."
+msgstr ""
+"Ŋma tɔm kɩfalʋ sʋʋŋʋ na tɩyʋ {partner_name} yɔɔ "
+"(ta-tʋma ɖɛzɩ kɩyakɩŋ 30). Yɔɔdɩ ɖa-tʋma yɔɔ, "
+"pɔzɩ se pʋwɛ ɖeu yaa pʋfɛyɩ. Ŋkɛ tʋm yɔɔ cɔnayʋ. "
+"Tɔm 80. Pɩsɩyɩ : tʋm yɔɔ cɔnaa."
+
+msgid ""
+"Rédige une alerte de réapprovisionnement pour le produit {product_name} "
+"(stock actuel : {qty_available}). Indique l'urgence et recommande "
+"une commande fournisseur. 60 mots maximum."
+msgstr ""
+"Ŋma kɩbaʋ tɔm pʋdʋ {product_name} yɔɔ "
+"(tɔsʋʋ : {qty_available}). Yɔɔdɩ se pʋkʋzɩ nɛ pʋzɩ "
+"tɩnʋ mabʋ. Tɔm 60."
+
+msgid ""
+"Rédige un e-mail de relance poli pour le devis {quotation_name} "
+"du client {partner_name}. Rappelle le montant, propose un appel "
+"pour répondre aux questions. Ton professionnel. 80 mots maximum."
+msgstr ""
+"Ŋma email sʋʋŋʋ na pɩnzɩ {quotation_name} kɩ {partner_name} yɔɔ. "
+"Ɖoo liidiye nɩnzɩ, yɔɔdɩ se pɔyɔɔdɩna pɔzɩ tɔm. "
+"Ŋkɛ tʋm yɔɔ cɔnayʋ. Tɔm 80."
+
+msgid ""
+"La bibliothèque Python « cryptography » est requise pour chiffrer les clés API. "
+"Installez-la via pip : pip install cryptography"
+msgstr ""
+"Python « cryptography » takayaɣ pɩzɩyɛ API saɣ kpakɩya ñɩtʋ yɔɔ. "
+"Sɩŋɩ-ɖɩ : pip install cryptography"
+
+msgid "Réponds en français."
+msgstr "Cosi Franɩsɩ taa."
+
+msgid "Ŋlɔɖo ɖe Eʋegbe me."
+msgstr "Ŋlɔɖo ɖe Eʋegbe me."
+
+msgid "Ŋmaɖoɖo sʋʋŋʋ na Kabɩyɛ."
+msgstr "Ŋmaɖoɖo sʋʋŋʋ na Kabɩyɛ."
+
+msgid "Détecte la langue de l'utilisateur et réponds dans la même langue (français, éwé ou kabiyè de préférence)."
+msgstr "Na labɩnʋ kʋnʋŋ nɛ cosi kʋnʋŋ ŋgʋ taa (Franɩsɩ, Ɛʋɛ, Kabɩyɛ)."
+
+#, python-format
+msgid "L'assistant IA n'est pas activé pour le modèle %s."
+msgstr "IA ñɔɔtʋ fɛyɩ tʋma nɛ %s yɔɔ."
+
+msgid "Enregistrement introuvable."
+msgstr "Tɔm fɛyɩ."
+
+msgid "Quota IA dépassé"
+msgstr "IA Taaɖʋʋ tɩŋa"
+
+msgid "Quota IA dépassé. Tokens restants : 0"
+msgstr "IA Taaɖʋʋ tɩŋa. Tokens kɩzɩya : 0"
+
+msgid "Aucun fournisseur IA actif configuré."
+msgstr "IA tɩnʋ ŋgʋ kɩlakɩ tʋma fɛyɩ."
+
+msgid "Quota IA dépassé après cet appel."
+msgstr "IA Taaɖʋʋ tɩŋa yaʋ kʋnɛ wayɩ."
+
+#, python-format
+msgid "[IA Assistant]\n%s"
+msgstr "[IA Ñɔɔtʋ]\n%s"
+
+#, python-format
+msgid "Contact WhatsApp %s"
+msgstr "WhatsApp Tɔm %s"
+
+#, python-format
+msgid "WhatsApp — %s"
+msgstr "WhatsApp — %s"
+
+msgid "WhatsApp configuration incomplete. Set phone_id and token in IA Assistant settings."
+msgstr "WhatsApp mabʋtʋ tɩŋɩna. Sɩŋɩ phone_id nɛ token IA Ñɔɔtʋ mabʋtʋ taa."
+
+msgid ""
+"Tu réponds à un message WhatsApp. Ton client est {partner_name}. "
+"Sois concis, chaleureux et professionnel. "
+"150 mots maximum. Langue : français."
+msgstr ""
+"Ŋcosi WhatsApp tɔm. Ŋ-tɩyʋ kɛ {partner_name}. "
+"Cosi tɔm kɩkpɛdɩm, sʋʋŋʋ nɛ tʋm yɔɔ cɔnaʋ. "
+"Tɔm 150. Kʋnʋŋ : Franɩsɩ."
+
+#, python-format
+msgid ""
+"[WhatsApp — %(phone)s]\n"
+"➡️ %(in_msg)s\n"
+"\n"
+"⬅️ IA: %(response)s"
+msgstr ""
+"[WhatsApp — %(phone)s]\n"
+"➡️ %(in_msg)s\n"
+"\n"
+"⬅️ IA: %(response)s"
+
+msgid "Aucun fournisseur IA actif."
+msgstr "IA tɩnʋ ŋgʋ kɩlakɩ tʋma fɛyɩ."
+
+msgid "Veuillez saisir une instruction ou sélectionner un modèle."
+msgstr "Ŋma tɔm yaa lɩzɩ nɛ kʋɖʋm."
+
+#, python-format
+msgid "Erreur lors de la génération : %s"
+msgstr "Tʋm kɩdɛkɛdɩyɛ labʋ taa : %s"
+
+msgid "Ce modèle ne supporte pas le chatter."
+msgstr "Nɛ kʋnɛ kɩfɛyɩ chatter taa."
+
+msgid "Généré par IA Assistant"
+msgstr "IA Ñɔɔtʋ labɩna-tʋ"
+
+msgid "Texte copié"
+msgstr "Tɔm kɔpɩya"
+
+msgid "Le texte généré a été copié dans le presse-papier."
+msgstr "Tɔm ŋgʋ IA labɩna kɔpɩya takayaɣ taa."
+
+# --- Champs ---
+msgid "Nom"
+msgstr "Hɩɖɛ"
+
+msgid "Fournisseur"
+msgstr "Tɩnʋ"
+
+msgid "Clé API"
+msgstr "API Saɣ Kpakɩya"
+
+msgid "Clé API (masquée)"
+msgstr "API Saɣ Kpakɩya (mʋzɩya)"
+
+msgid "Modèle"
+msgstr "Nɛ"
+
+msgid "Tokens max."
+msgstr "Tokens Sɔsɔ"
+
+msgid "Température"
+msgstr "Tɛm Ñʋʋ"
+
+msgid "Actif"
+msgstr "Lakɩ Tʋma"
+
+msgid "Timeout (s)"
+msgstr "Tɛmɩtʋ (s)"
+
+msgid "Prompt système"
+msgstr "Sistem Tɔm"
+
+msgid "Prix entrée ($/M tokens)"
+msgstr "Liidiye Tokens Sʋʋtʋ ($/M)"
+
+msgid "Prix sortie ($/M tokens)"
+msgstr "Liidiye Tokens Lɩʋ ($/M)"
+
+msgid "Séquence"
+msgstr "Tɩŋa"
+
+msgid "Tarif en dollars US par million de tokens en entrée."
+msgstr "Liidiye dolaarɩ taa tokens mɩlɩyɔɔ kʋɖʋm sʋʋtʋ."
+
+msgid "Tarif en dollars US par million de tokens en sortie."
+msgstr "Liidiye dolaarɩ taa tokens mɩlɩyɔɔ kʋɖʋm lɩʋ."
+
+msgid "Utilisateur"
+msgstr "Labɩnʋ"
+
+msgid "Département"
+msgstr "Tʋm Yɔɔ"
+
+msgid "Tokens utilisés"
+msgstr "Tokens Labɩtʋ"
+
+msgid "Limite de tokens"
+msgstr "Tokens Taaɖʋʋ"
+
+msgid "Période"
+msgstr "Alafɩyaɣ"
+
+msgid "Prochaine réinitialisation"
+msgstr "Pɩlʋtʋ Kɩfalʋ"
+
+msgid "Quota dépassé"
+msgstr "Taaɖʋʋ Tɩŋa"
+
+msgid "Tokens restants"
+msgstr "Tokens Kɩzɩya"
+
+msgid "Modèle source"
+msgstr "Nɛ Kɩlɩʋ"
+
+msgid "ID source"
+msgstr "ID Kɩlɩʋ"
+
+msgid "Tokens prompt"
+msgstr "Tokens Tɔm"
+
+msgid "Tokens complétion"
+msgstr "Tokens Ñʋʋdʋ"
+
+msgid "Tokens total"
+msgstr "Tokens Tɩŋa"
+
+msgid "Coût (USD)"
+msgstr "Liidiye (USD)"
+
+msgid "Temps de réponse (ms)"
+msgstr "Ñʋʋdʋ Tɛm (ms)"
+
+msgid "Statut"
+msgstr "Ɛzɩmta"
+
+msgid "Message d'erreur"
+msgstr "Tʋm Kɩdɛkɛdɩyɛ Tɔm"
+
+msgid "Langue détectée"
+msgstr "Kʋnʋŋ Ñɩnʋ"
+
+msgid "Type"
+msgstr "Pʋlʋtʋ"
+
+msgid "Langue"
+msgstr "Kʋnʋŋ"
+
+msgid "Corps du prompt"
+msgstr "Tɔm Nandʋ"
+
+msgid "Par défaut"
+msgstr "Ndʋ Tɩwɛ"
+
+msgid "Utilisations"
+msgstr "Labɩtʋ"
+
+msgid "Enregistrement"
+msgstr "Tɔm Ñʋʋ"
+
+msgid "Message"
+msgstr "Tɔm"
+
+msgid "Priorité"
+msgstr "Kɩbɩnʋʋ"
+
+msgid "État"
+msgstr "Ɛzɩmta"
+
+msgid "Assigné à"
+msgstr "Pɔzɩyɩ-ɖɩ..."
+
+msgid "Échéance"
+msgstr "Tɛmɩtʋ Kɩyakʋ"
+
+msgid "Appel IA associé"
+msgstr "IA Yaʋ"
+
+msgid "Clé de cache"
+msgstr "Ðɩtʋ Saɣ Kpakɩya"
+
+msgid "Hash du prompt"
+msgstr "Tɔm Hash"
+
+msgid "Réponse"
+msgstr "Ñʋʋdʋ"
+
+msgid "Mis en cache"
+msgstr "Sɩŋɩya Ðɩtʋ Taa"
+
+msgid "Accès"
+msgstr "Sʋʋtʋ"
+
+msgid "Instruction complémentaire"
+msgstr "Tɔm Kɩfalʋ"
+
+msgid "Langue de réponse"
+msgstr "Ñʋʋdʋ Kʋnʋŋ"
+
+msgid "Texte généré"
+msgstr "Tɔm Ñɩnʋ"
+
+# --- Sélections ---
+msgid "Anthropic Claude"
+msgstr "Anthropic Claude"
+
+msgid "OpenAI GPT-4o"
+msgstr "OpenAI GPT-4o"
+
+msgid "DeepSeek"
+msgstr "DeepSeek"
+
+msgid "Google Gemini"
+msgstr "Google Gemini"
+
+msgid "Ollama (local / hors-ligne)"
+msgstr "Ollama (tɛtʋ / kpam fɛyɩ)"
+
+msgid "Jour"
+msgstr "Kɩyakʋ"
+
+msgid "Semaine"
+msgstr "Kɩyakʋ Lʋbɛ"
+
+msgid "Mois"
+msgstr "Fenaɣ"
+
+msgid "OK"
+msgstr "Ɖeu"
+
+msgid "Erreur"
+msgstr "Tʋm Kɩdɛkɛdɩyɛ"
+
+msgid "Devis"
+msgstr "Pɩnzɩ Takayaɣ"
+
+msgid "E-mail client"
+msgstr "Tɩyʋ Email"
+
+msgid "Réseaux sociaux"
+msgstr "Sosial Nɛt"
+
+msgid "Rapport"
+msgstr "Takayaɣ Kɩfalʋ"
+
+msgid "Personnalisé"
+msgstr "Maɣmaɣ Tʋ"
+
+msgid "Français"
+msgstr "Franɩsɩ"
+
+msgid "Éwé"
+msgstr "Ɛʋɛ"
+
+msgid "Kabiyè"
+msgstr "Kabɩyɛ"
+
+msgid "Auto-détection"
+msgstr "Tɩnʋ-tʋ Maɣmaɣ"
+
+msgid "Relance client"
+msgstr "Tɩyʋ Tɔm"
+
+msgid "Réapprovisionnement"
+msgstr "Pʋdʋ Kɩfalʋ"
+
+msgid "Opportunité upsell"
+msgstr "Kʊzʋʋ Nɛ"
+
+msgid "Anomalie détectée"
+msgstr "Tʋm Kɩdɛkɛdɩyɛ Ñɩnɩya"
+
+msgid "Normal"
+msgstr "Nʋmɔʋ Taa"
+
+msgid "Important"
+msgstr "Kɩbɩnʋʋ"
+
+msgid "Urgent"
+msgstr "Kʋzʋʋ"
+
+msgid "En attente"
+msgstr "Ŋcɔna"
+
+msgid "Traitée"
+msgstr "Pɩlabɩ"
+
+msgid "Ignorée"
+msgstr "Pɩpʋzɩ"
+
+msgid "Saisie"
+msgstr "Ŋmaɖʋʋ"
+
+msgid "Génération en cours…"
+msgstr "Labʋ taa…"
+
+msgid "Aperçu"
+msgstr "Naʋ Kɩɖɛzʋʋ"
+
+msgid "Terminé"
+msgstr "Pɩtɛma"
+
+# --- Vues ---
+msgid "Tester la connexion"
+msgstr "Kadɩnaʋ Kpɛlɛkʋ"
+
+msgid "Inactif"
+msgstr "Tʋma Fɛyɩ"
+
+msgid "Tarification (USD / million de tokens)"
+msgstr "Liidiye (USD / tokens mɩlɩyɔɔ)"
+
+msgid "Appliquer"
+msgstr "Labɩnɩ-Tʋ"
+
+msgid "Ignorer"
+msgstr "Pʋzɩ"
+
+msgid "Rouvrir"
+msgstr "Kuli Kɩfalʋ"
+
+msgid "Enregistrement concerné"
+msgstr "Tɔm Pɔzɩya"
+
+msgid "Message généré par l'IA"
+msgstr "IA Tɔm Ñɩnʋ"
+
+msgid "— Aucun (saisie libre) —"
+msgstr "— Fɛyɩ (maɣmaɣ maɖʋʋ) —"
+
+msgid "Décrivez ce que l'IA doit rédiger…"
+msgstr "Yɔɔdɩ nɛ se IA ɛma…"
+
+msgid "L'assistant IA rédige votre texte…"
+msgstr "IA ñɔɔtʋ maɣ ŋ-tɔm…"
+
+msgid "Texte généré par l'IA…"
+msgstr "IA Tɔm Ñɩnʋ…"
+
+msgid "Texte publié avec succès."
+msgstr "Tɔm sɩŋɩya ɖeu."
+
+msgid "Générer"
+msgstr "Labɩnɩ"
+
+msgid "Poster dans le chatter"
+msgstr "Sɩŋɩ Chatter Taa"
+
+msgid "Envoyer par e-mail"
+msgstr "Tɩyɩ Email Taa"
+
+msgid "← Modifier"
+msgstr "← Ñɔɔzɩ"
+
+msgid "Fermer"
+msgstr "Ŋwolo"
+
+msgid "Utilisez {partner_name}, {quotation_name}, etc."
+msgstr "Labɩnɩ {partner_name}, {quotation_name}, etc."
+
+msgid "Fournisseur par défaut"
+msgstr "Tɩnʋ Ndʋ Tɩwɛ"
+
+msgid "Fournisseur IA utilisé pour le chatter et les automatisations."
+msgstr "IA Tɩnʋ ndʋ tɩlakɩ tʋma chatter nɛ tʋma maɣmaɣ taa."
+
+msgid "Quota par défaut"
+msgstr "Taaɖʋʋ Ndʋ Tɩwɛ"
+
+msgid "Nombre de tokens alloués par utilisateur à chaque période."
+msgstr "Tokens ñʋʋdʋ alafɩyaɣ ŋga taa labɩnʋ yɔɔ."
+
+msgid "Langue par défaut"
+msgstr "Kʋnʋŋ Ndʋ Tɩwɛ"
+
+msgid "Modèles activés"
+msgstr "Nɛsɩ Lakɩ Tʋma"
+
+msgid "L'assistant IA n'apparaît que sur les modèles cochés ici."
+msgstr "IA ñɔɔtʋ lɩɣ nɛsɩ tɩŋa yɔɔ."
+
+msgid "Activer WhatsApp"
+msgstr "Labɩnɩ WhatsApp"
+
+msgid "Activer le chatbot IA via le webhook Meta WhatsApp Business API."
+msgstr "Labɩnɩ IA tɔm yɔɔdʋ Meta WhatsApp Business API taa."
+
+msgid "Token de vérification"
+msgstr "Ñʋʋdʋ Token"
+
+msgid "Token librement défini, saisi dans la config Meta App."
+msgstr "Token ŋgʋ pɔsɩŋa, sɩŋɩ Meta App mabʋtʋ taa."
+
+msgid "App Secret (HMAC)"
+msgstr "App Kpɛlɛkʋ (HMAC)"
+
+msgid "Clé secrète de l'app Meta pour vérifier les signatures."
+msgstr "Meta app saɣ kpakɩya kpɛlɛkʋ saɣtʋ naʋ yɔɔ."
+
+msgid "Phone Number ID"
+msgstr "Fonɩ ID"
+
+msgid "Token d'accès"
+msgstr "Sʋʋtʋ Token"
+
+msgid "URL du webhook"
+msgstr "Webhook URL"
+
+msgid "Collez cette URL dans la configuration du webhook Meta."
+msgstr "Sɩŋɩ URL kʋnɛ Meta webhook mabʋtʋ taa."
+
+msgid "✦ Assistant IA"
+msgstr "✦ IA Ñɔɔtʋ"
+
+msgid "Ouvrir l'assistant IA — rédaction automatique"
+msgstr "Kuli IA ñɔɔtʋ — maɣmaɣ maɖʋʋ"
+
+msgid "Fournisseur IA par défaut"
+msgstr "IA Tɩnʋ Ndʋ Tɩwɛ"
+
+msgid "Quota global par défaut (tokens)"
+msgstr "Taaɖʋʋ Sɔsɔ Ndʋ Tɩwɛ (tokens)"
+
+msgid "Langue IA par défaut"
+msgstr "IA Kʋnʋŋ Ndʋ Tɩwɛ"
+
+msgid "Modèles Odoo activés pour l'IA"
+msgstr "Odoo Nɛsɩ IA Yɔɔ"
+
+msgid "Activer le chatbot WhatsApp"
+msgstr "Labɩnɩ WhatsApp IA Tɔm Yɔɔdʋ"
+
+msgid "Token de vérification webhook"
+msgstr "Webhook Ñʋʋdʋ Token"
+
+msgid "WhatsApp Phone Number ID"
+msgstr "WhatsApp Fonɩ ID"
+
+msgid "Token d'accès WhatsApp"
+msgstr "WhatsApp Sʋʋtʋ Token"
+
+msgid "App Secret (HMAC)"
+msgstr "App Kpɛlɛkʋ (HMAC)"
+
+msgid "URL du webhook"
+msgstr "Webhook URL"
+
+# JS / OWL strings
+msgid "Envoyer"
+msgstr "Ŋtɩyɩ"
+
+msgid "Insérer dans le chatter"
+msgstr "Sɩŋɩ Chatter Taa"
+
+msgid "Posez votre question à l'assistant IA…"
+msgstr "Pɔzɩ IA ñɔɔtʋ tɔm…"
+
+msgid "Réflexion"
+msgstr "Ŋmaɣzʋʋ"
+
+msgid "Erreur de communication avec l'assistant IA."
+msgstr "Tʋm kɩdɛkɛdɩyɛ IA ñɔɔtʋ yɔɔdɩtʋ taa."
+
+msgid "Réponse insérée dans le chatter."
+msgstr "Ñʋʋdʋ sɩŋɩya chatter taa."
+
+msgid "Copier"
+msgstr "Kɔpɩ"
+
+msgid "Tokens restants : "
+msgstr "Tokens Kɩzɩya : "
+
+msgid "Aucun fournisseur IA n'a pu répondre. Vérifiez vos connexions."
+msgstr "IA tɩnʋ nakʋyʋ fɛyɩ se pɩcosi. Cɔnɩ ŋ-kadɩna nɛ ŋna."
+
+msgid "L'assistant n'a pas pu générer de réponse. Réessayez."
+msgstr "Ñɔɔtʋ fɛyɩ se pɩñʋ. Labɩnɩ kɩfalʋ."
+
+msgid "Je n'ai pas pu répondre avec ma source principale. Je consulte une source externe…"
+msgstr "Mɛfɛyɩ se mɔcosi nɛ mɛ-tɩnʋ sɔsɔ. Mɔŋcɔna tɩnʋ lɛɛtʋ taa…"
+
+msgid "Ouvrir l'assistant IA"
+msgstr "Kuli IA Ñɔɔtʋ"
+
+msgid "— Modèle de prompt —"
+msgstr "— Tɔm Kpɛlɛkʋ Nɛ —"
+
+msgid "Fournisseur de secours"
+msgstr "Tɩnʋ Kɩfalʋ"
+
+msgid "Utilisé automatiquement si le fournisseur principal échoue."
+msgstr "Labɩnaɣ maɣmaɣ tɩnʋ sɔsɔ fɛyɩ yɔɔ."
+
+msgid "🔧 Erreur technique"
+msgstr "🔧 Tʋm Kɩdɛkɛdɩyɛ"
+
+msgid "🚧 Je suis bloqué(e)"
+msgstr "🚧 Mɔsɩya"
+
+msgid "🧭 Où trouver…"
+msgstr "🧭 Ñɩnʋ…"
+
+msgid "⚡ Astuce & raccourci"
+msgstr "⚡ Nɛtʋ Nɛ Kɩfalʋ"
+
+msgid "📋 À quoi sert ce champ ?"
+msgstr "📋 Tɛtʋ yɔɔ pɩlakɩ ɖe ?"
+
+msgid "📝 Procédure pas à pas"
+msgstr "📝 Labʋtʋ Tɩŋa Taa"
+
+msgid "📥 Importer / Exporter"
+msgstr "📥 Sʋʋtʋ / Lɩʋ"
+
+msgid "✉️ Relance devis"
+msgstr "✉️ Pɩnzɩ Tɔm Kɩfalʋ"

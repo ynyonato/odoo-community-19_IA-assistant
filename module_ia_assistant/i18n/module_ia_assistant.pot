@@ -1,0 +1,1115 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* module_ia_assistant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: ynyonato@gmail.com\n"
+"POT-Creation-Date: 2026-06-10 10:00+0000\n"
+"PO-Revision-Date: 2026-06-10 10:00+0000\n"
+"Last-Translator: Yawo T. A. NYONATO\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: module_ia_assistant
+#: model:ir.module.module,summary:module_ia_assistant
+msgid "Assistant IA conversationnel intégré au chatter Odoo"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.module.module,description:module_ia_assistant
+msgid ""
+"Assistant IA pour TPME — intégration chatter Odoo\n"
+"=================================================\n"
+"Expose un assistant IA conversationnel dans le chatter, connecté à\n"
+"Anthropic Claude, OpenAI GPT-4o, Google Gemini et/ou DeepSeek.\n"
+"Mode hors-ligne via Ollama inclus.\n"
+"\n"
+"Langues : Français, Éwé, Kabiyè."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:res.groups,name:module_ia_assistant.group_ia_user
+msgid "IA User"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:res.groups,comment:module_ia_assistant.group_ia_user
+msgid "Utilise l'assistant IA dans le chatter."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:res.groups,name:module_ia_assistant.group_ia_manager
+msgid "IA Manager"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:res.groups,comment:module_ia_assistant.group_ia_manager
+msgid "Gère les templates, logs et suggestions IA."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:res.groups,name:module_ia_assistant.group_ia_admin
+msgid "IA Admin"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:res.groups,comment:module_ia_assistant.group_ia_admin
+msgid "Configure les fournisseurs IA et les quotas."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_res_ia_provider
+msgid "Fournisseur IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_res_ia_quota
+msgid "Quota IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_message_log
+msgid "Journal des messages IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_prompt_template
+msgid "Modèle de prompt IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_suggestion
+msgid "Suggestion proactive IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_response_cache
+msgid "Cache des réponses IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model,name:module_ia_assistant.model_ia_compose_wizard
+msgid "Assistant de composition IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_res_ia_provider
+msgid "Fournisseurs IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_res_ia_quota
+msgid "Quotas IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_ia_message_log
+msgid "Journal IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_ia_prompt_template
+msgid "Modèles de prompt"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_ia_suggestion
+msgid "Suggestions IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.actions.act_window,name:module_ia_assistant.action_ia_compose_wizard
+msgid "Assistant IA — Composer"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_assistant_root
+msgid "Assistant IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_assistant_config
+msgid "Configuration"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_provider
+msgid "Fournisseurs IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_quota
+msgid "Quotas"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_templates
+msgid "Modèles de prompt"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_message_log
+msgid "Journal des appels"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.ui.menu,name:module_ia_assistant.menu_ia_suggestion
+msgid "Suggestions"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.cron,name:module_ia_assistant.ia_cron_generate_suggestions
+msgid "Assistant IA : Génération de suggestions proactives"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.cron,name:module_ia_assistant.ia_cron_clear_cache
+msgid "Assistant IA : Nettoyage du cache de réponses"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+msgid "Provider IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+msgid "Tu es un assistant professionnel intégré à Odoo. Réponds de façon concise, utile et adaptée au contexte métier fourni. Langues supportées : français, éwé, kabiyè."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+#, python-format
+msgid "Aucune clé API configurée pour le fournisseur %s."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+#, python-format
+msgid "La bibliothèque google-genai est requise pour Gemini. Installez-la : pip install google-genai"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+#, python-format
+msgid "Le fournisseur IA « %s » est inactif."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+#, python-format
+msgid "Fournisseur IA non supporté : %s"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+#, python-format
+msgid "Ollama injoignable. Vérifiez que le service est lancé sur %s."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+msgid "Connexion réussie"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+#, python-format
+msgid "Latence : %s ms — Modèle : %s"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+msgid "Échec de connexion"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+msgid "Erreur inconnue"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_provider.py:0
+msgid "La clé API est obligatoire pour ce fournisseur."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_quota.py:0
+#, python-format
+msgid "Quota IA dépassé (%s / %s tokens). Contactez votre administrateur."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_quota.py:0
+msgid "Un seul quota IA par utilisateur."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_suggestion.py:0
+#, python-format
+msgid "[Suggestion IA — %(type)s]\n%(message)s"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_suggestion.py:0
+msgid ""
+"Rédige un message de relance poli pour le client {partner_name} "
+"(dernière activité il y a plus de 30 jours). Propose nos services, "
+"demande si tout va bien. Ton professionnel et chaleureux. "
+"80 mots maximum. Signé : l'équipe commerciale."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_suggestion.py:0
+msgid ""
+"Rédige une alerte de réapprovisionnement pour le produit {product_name} "
+"(stock actuel : {qty_available}). Indique l'urgence et recommande "
+"une commande fournisseur. 60 mots maximum."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_suggestion.py:0
+msgid ""
+"Rédige un e-mail de relance poli pour le devis {quotation_name} "
+"du client {partner_name}. Rappelle le montant, propose un appel "
+"pour répondre aux questions. Ton professionnel. 80 mots maximum."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_crypto.py:0
+msgid ""
+"La bibliothèque Python « cryptography » est requise pour chiffrer les clés API. "
+"Installez-la via pip : pip install cryptography"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+msgid "Réponds en français."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+msgid "Ŋlɔɖo ɖe Eʋegbe me."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+msgid "Ŋmaɖoɖo sʋʋŋʋ na Kabɩyɛ."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+msgid "Détecte la langue de l'utilisateur et réponds dans la même langue (français, éwé ou kabiyè de préférence)."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+#, python-format
+msgid "L'assistant IA n'est pas activé pour le modèle %s."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+msgid "Enregistrement introuvable."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+msgid "Quota IA dépassé"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+msgid "Quota IA dépassé. Tokens restants : 0"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+msgid "Aucun fournisseur IA actif configuré."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+msgid "Quota IA dépassé après cet appel."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/main.py:0
+#, python-format
+msgid "[IA Assistant]\n%s"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/whatsapp_webhook.py:0
+#, python-format
+msgid "Contact WhatsApp %s"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/whatsapp_webhook.py:0
+#, python-format
+msgid "WhatsApp — %s"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/whatsapp_webhook.py:0
+msgid "WhatsApp configuration incomplete. Set phone_id and token in IA Assistant settings."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/whatsapp_webhook.py:0
+msgid ""
+"Tu réponds à un message WhatsApp. Ton client est {partner_name}. "
+"Sois concis, chaleureux et professionnel. "
+"150 mots maximum. Langue : français."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/controllers/whatsapp_webhook.py:0
+#, python-format
+msgid ""
+"[WhatsApp — %(phone)s]\n"
+"➡️ %(in_msg)s\n"
+"\n"
+"⬅️ IA: %(response)s"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/wizard/ia_compose_wizard.py:0
+msgid "Aucun fournisseur IA actif."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/wizard/ia_compose_wizard.py:0
+msgid "Veuillez saisir une instruction ou sélectionner un modèle."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/wizard/ia_compose_wizard.py:0
+#, python-format
+msgid "Erreur lors de la génération : %s"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/wizard/ia_compose_wizard.py:0
+msgid "Ce modèle ne supporte pas le chatter."
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/wizard/ia_compose_wizard.py:0
+msgid "Généré par IA Assistant"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/wizard/ia_compose_wizard.py:0
+msgid "Texte copié"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/wizard/ia_compose_wizard.py:0
+msgid "Le texte généré a été copié dans le presse-papier."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__name
+msgid "Nom"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__provider
+msgid "Fournisseur"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__api_key
+msgid "Clé API"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__api_key_masked
+msgid "Clé API (masquée)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__model_name
+msgid "Modèle"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__max_tokens
+msgid "Tokens max."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__temperature
+msgid "Température"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__is_active
+msgid "Actif"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__timeout_sec
+msgid "Timeout (s)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__system_prompt
+msgid "Prompt système"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__input_price_per_mtok
+msgid "Prix entrée ($/M tokens)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__output_price_per_mtok
+msgid "Prix sortie ($/M tokens)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_provider__sequence
+msgid "Séquence"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,help:module_ia_assistant.field_res_ia_provider__input_price_per_mtok
+msgid "Tarif en dollars US par million de tokens en entrée."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,help:module_ia_assistant.field_res_ia_provider__output_price_per_mtok
+msgid "Tarif en dollars US par million de tokens en sortie."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_quota__user_id
+msgid "Utilisateur"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_quota__department_id
+msgid "Département"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_quota__tokens_used
+msgid "Tokens utilisés"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_quota__tokens_limit
+msgid "Limite de tokens"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_quota__period
+msgid "Période"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_quota__reset_date
+msgid "Prochaine réinitialisation"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_quota__is_blocked
+msgid "Quota dépassé"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_ia_quota__tokens_remaining
+msgid "Tokens restants"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__user_id
+msgid "Utilisateur"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__provider_id
+msgid "Fournisseur"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__res_model
+msgid "Modèle source"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__res_id
+msgid "ID source"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__prompt_tokens
+msgid "Tokens prompt"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__completion_tokens
+msgid "Tokens complétion"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__total_tokens
+msgid "Tokens total"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__cost_usd
+msgid "Coût (USD)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__response_time_ms
+msgid "Temps de réponse (ms)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__status
+msgid "Statut"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__error_message
+msgid "Message d'erreur"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_message_log__language_detected
+msgid "Langue détectée"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_prompt_template__name
+msgid "Nom"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_prompt_template__template_type
+msgid "Type"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_prompt_template__language
+msgid "Langue"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_prompt_template__prompt_body
+msgid "Corps du prompt"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_prompt_template__is_default
+msgid "Par défaut"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_prompt_template__usage_count
+msgid "Utilisations"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__res_model
+msgid "Modèle source"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__res_id
+msgid "ID source"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__res_display_name
+msgid "Enregistrement"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__suggestion_type
+msgid "Type"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__message
+msgid "Message"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__priority
+msgid "Priorité"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__state
+msgid "État"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__assigned_to
+msgid "Assigné à"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__due_date
+msgid "Échéance"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_suggestion__log_id
+msgid "Appel IA associé"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__cache_key
+msgid "Clé de cache"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__provider_id
+msgid "Fournisseur"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__res_model
+msgid "Modèle source"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__res_id
+msgid "ID source"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__prompt_hash
+msgid "Hash du prompt"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__response_text
+msgid "Réponse"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__prompt_tokens
+msgid "Tokens prompt"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__completion_tokens
+msgid "Tokens complétion"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__total_tokens
+msgid "Tokens total"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__cost_usd
+msgid "Coût (USD)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__response_time_ms
+msgid "Temps de réponse (ms)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__cached_at
+msgid "Mis en cache"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_response_cache__hit_count
+msgid "Accès"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_compose_wizard__res_model
+msgid "Modèle source"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_compose_wizard__res_id
+msgid "ID source"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_compose_wizard__template_id
+msgid "Modèle de prompt"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_compose_wizard__instruction
+msgid "Instruction complémentaire"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_compose_wizard__language
+msgid "Langue de réponse"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_compose_wizard__generated_text
+msgid "Texte généré"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_ia_compose_wizard__state
+msgid "État"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_res_ia_provider__provider
+msgid "Anthropic Claude"
+msgstr ""
+
+msgid "OpenAI GPT-4o"
+msgstr ""
+
+msgid "DeepSeek"
+msgstr ""
+
+msgid "Google Gemini"
+msgstr ""
+
+msgid "Ollama (local / hors-ligne)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_res_ia_quota__period
+msgid "Jour"
+msgstr ""
+
+msgid "Semaine"
+msgstr ""
+
+msgid "Mois"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_ia_message_log__status
+msgid "OK"
+msgstr ""
+
+msgid "Erreur"
+msgstr ""
+
+msgid "Quota dépassé"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_ia_prompt_template__template_type
+msgid "Devis"
+msgstr ""
+
+msgid "E-mail client"
+msgstr ""
+
+msgid "Réseaux sociaux"
+msgstr ""
+
+msgid "Rapport"
+msgstr ""
+
+msgid "Personnalisé"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_ia_prompt_template__language
+msgid "Français"
+msgstr ""
+
+msgid "Éwé"
+msgstr ""
+
+msgid "Kabiyè"
+msgstr ""
+
+msgid "Auto-détection"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_ia_suggestion__suggestion_type
+msgid "Relance client"
+msgstr ""
+
+msgid "Réapprovisionnement"
+msgstr ""
+
+msgid "Opportunité upsell"
+msgstr ""
+
+msgid "Anomalie détectée"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_ia_suggestion__priority
+msgid "Normal"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Urgent"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_ia_suggestion__state
+msgid "En attente"
+msgstr ""
+
+msgid "Traitée"
+msgstr ""
+
+msgid "Ignorée"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_ia_compose_wizard__state
+msgid "Saisie"
+msgstr ""
+
+msgid "Génération en cours…"
+msgstr ""
+
+msgid "Aperçu"
+msgstr ""
+
+msgid "Terminé"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model_terms:ir.ui.view,arch_db:module_ia_assistant.view_res_ia_provider_form
+msgid "Tester la connexion"
+msgstr ""
+
+msgid "Inactif"
+msgstr ""
+
+msgid "Tarification (USD / million de tokens)"
+msgstr ""
+
+msgid "Prompt système"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model_terms:ir.ui.view,arch_db:module_ia_assistant.view_ia_suggestion_form
+msgid "Appliquer"
+msgstr ""
+
+msgid "Ignorer"
+msgstr ""
+
+msgid "Rouvrir"
+msgstr ""
+
+msgid "Enregistrement concerné"
+msgstr ""
+
+msgid "Message généré par l'IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model_terms:ir.ui.view,arch_db:module_ia_assistant.view_ia_compose_wizard_form
+msgid "Assistant IA — Composer"
+msgstr ""
+
+msgid "— Aucun (saisie libre) —"
+msgstr ""
+
+msgid "Décrivez ce que l'IA doit rédiger…"
+msgstr ""
+
+msgid "L'assistant IA rédige votre texte…"
+msgstr ""
+
+msgid "Texte généré par l'IA…"
+msgstr ""
+
+msgid "Texte publié avec succès."
+msgstr ""
+
+msgid "Générer"
+msgstr ""
+
+msgid "Poster dans le chatter"
+msgstr ""
+
+msgid "Envoyer par e-mail"
+msgstr ""
+
+msgid "← Modifier"
+msgstr ""
+
+msgid "Fermer"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model_terms:ir.ui.view,arch_db:module_ia_assistant.view_ia_prompt_template_form
+msgid "Utilisez {partner_name}, {quotation_name}, etc."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model_terms:ir.ui.view,arch_db:module_ia_assistant.res_config_settings_view_form_ia_assistant
+msgid "Fournisseur par défaut"
+msgstr ""
+
+msgid "Fournisseur IA utilisé pour le chatter et les automatisations."
+msgstr ""
+
+msgid "Quota par défaut"
+msgstr ""
+
+msgid "Nombre de tokens alloués par utilisateur à chaque période."
+msgstr ""
+
+msgid "Langue par défaut"
+msgstr ""
+
+msgid "Modèles activés"
+msgstr ""
+
+msgid "L'assistant IA n'apparaît que sur les modèles cochés ici."
+msgstr ""
+
+msgid "Activer WhatsApp"
+msgstr ""
+
+msgid "Activer le chatbot IA via le webhook Meta WhatsApp Business API."
+msgstr ""
+
+msgid "Token de vérification"
+msgstr ""
+
+msgid "Token librement défini, saisi dans la config Meta App."
+msgstr ""
+
+msgid "App Secret (HMAC)"
+msgstr ""
+
+msgid "Clé secrète de l'app Meta pour vérifier les signatures."
+msgstr ""
+
+msgid "Phone Number ID"
+msgstr ""
+
+msgid "Token d'accès"
+msgstr ""
+
+msgid "URL du webhook"
+msgstr ""
+
+msgid "Collez cette URL dans la configuration du webhook Meta."
+msgstr ""
+
+#. module: module_ia_assistant
+#: model_terms:ir.ui.view,arch_db:module_ia_assistant.mail_chatter_patch
+msgid "✦ Assistant IA"
+msgstr ""
+
+msgid "Ouvrir l'assistant IA — rédaction automatique"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_ia_compose_wizard__language
+msgid "Français"
+msgstr ""
+
+msgid "Éwé"
+msgstr ""
+
+msgid "Kabiyè"
+msgstr ""
+
+msgid "Auto-détection"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_default_provider_id
+msgid "Fournisseur IA par défaut"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_default_quota
+msgid "Quota global par défaut (tokens)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_default_language
+msgid "Langue IA par défaut"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_enabled_model_ids
+msgid "Modèles Odoo activés pour l'IA"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_whatsapp_enabled
+msgid "Activer le chatbot WhatsApp"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_whatsapp_verify_token
+msgid "Token de vérification webhook"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_whatsapp_phone_id
+msgid "WhatsApp Phone Number ID"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_whatsapp_token
+msgid "Token d'accès WhatsApp"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_whatsapp_app_secret
+msgid "App Secret (HMAC)"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields,field_description:module_ia_assistant.field_res_config_settings__ia_whatsapp_webhook_url
+msgid "URL du webhook"
+msgstr ""
+
+#. module: module_ia_assistant
+#: model:ir.model.fields.selection,name:module_ia_assistant.field_res_config_settings__ia_default_language
+msgid "Français"
+msgstr ""
+
+msgid "Éwé"
+msgstr ""
+
+msgid "Kabiyè"
+msgstr ""
+
+msgid "Auto-détection"
+msgstr ""
+
+#. module: module_ia_assistant
+#: code:addons/module_ia_assistant/models/ia_suggestion.py:0
+msgid "Réponds en français."
+msgstr ""
+
+msgid "Ŋlɔɖo ɖe Eʋegbe me."
+msgstr ""
+
+msgid "Ŋmaɖoɖo sʋʋŋʋ na Kabɩyɛ."
+msgstr ""
+
+msgid "auto_instruct"  # placeholder for auto-detect instruction
+msgstr ""

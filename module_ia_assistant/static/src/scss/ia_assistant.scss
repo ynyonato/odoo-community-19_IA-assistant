@@ -1,0 +1,130 @@
+.o_ia_chatter_button {
+    .o_ia_spark {
+        color: #714b67;
+        font-weight: bold;
+    }
+}
+
+.o_ia_quota_badge {
+    font-size: 0.7rem;
+    vertical-align: middle;
+}
+
+.o_ia_panel_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1055;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.o_ia_panel {
+    width: 420px;
+    max-width: 100vw;
+    height: 100vh;
+    background: var(--o-view-background-color, #fff);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+}
+
+.o_ia_panel_header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color, #dee2e6);
+
+    .o_ia_spark {
+        color: #714b67;
+    }
+}
+
+.o_ia_panel_messages {
+    min-height: 200px;
+}
+
+.o_ia_bubble {
+    padding: 0.6rem 0.9rem;
+    border-radius: 1rem;
+    max-width: 95%;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.o_ia_bubble_user {
+    background: #714b67;
+    color: #fff;
+    margin-left: auto;
+    border-bottom-right-radius: 0.25rem;
+}
+
+.o_ia_bubble_assistant {
+    background: var(--o-gray-100, #f8f9fa);
+    color: inherit;
+    margin-right: auto;
+    border-bottom-left-radius: 0.25rem;
+}
+
+.o_ia_bubble_error {
+    background: #f8d7da;
+    color: #842029;
+    margin-right: auto;
+}
+
+.o_ia_bubble_system {
+    background: #fff3cd;
+    color: #664d03;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.o_ia_loading .o_ia_dots {
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.o_ia_suggestion_card {
+    border-left: 3px solid #714b67;
+}
+
+/* ---------- IA Modal overlay ---------- */
+.o_ia_overlay_host {
+    position: relative;
+    z-index: 1055;
+}
+
+.o_ia_modal_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_ia_modal {
+    width: 480px;
+    max-width: 95vw;
+    max-height: 85vh;
+    background: var(--o-view-background-color, #fff);
+    display: flex;
+    flex-direction: column;
+}
+
+.o_ia_modal_header {
+    border-bottom: 1px solid var(--border-color, #dee2e6);
+    flex-shrink: 0;
+}
+
+.o_ia_modal_chat {
+    min-height: 100px;
+    max-height: 40vh;
+}
+
+.o_ia_modal_input_area {
+    border-top: 1px solid var(--border-color, #dee2e6);
+    flex-shrink: 0;
+}

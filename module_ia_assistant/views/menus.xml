@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ia_assistant_root"
+              name="Assistant IA"
+              web_icon="module_ia_assistant,static/description/icon.png"
+              groups="module_ia_assistant.group_ia_user"
+              sequence="85"/>
+
+    <menuitem id="menu_ia_assistant_config"
+              name="Configuration"
+              parent="menu_ia_assistant_root"
+              groups="module_ia_assistant.group_ia_admin"
+              sequence="10"/>
+
+    <menuitem id="menu_ia_provider"
+              name="Fournisseurs IA"
+              parent="menu_ia_assistant_config"
+              action="action_res_ia_provider"
+              sequence="10"/>
+
+    <menuitem id="menu_ia_quota"
+              name="Quotas"
+              parent="menu_ia_assistant_config"
+              action="action_res_ia_quota"
+              groups="module_ia_assistant.group_ia_admin"
+              sequence="20"/>
+
+    <menuitem id="menu_ia_templates"
+              name="Modèles de prompt"
+              parent="menu_ia_assistant_root"
+              action="action_ia_prompt_template"
+              groups="module_ia_assistant.group_ia_manager"
+              sequence="20"/>
+
+    <menuitem id="menu_ia_message_log"
+              name="Journal des appels"
+              parent="menu_ia_assistant_root"
+              action="action_ia_message_log"
+              groups="module_ia_assistant.group_ia_manager"
+              sequence="30"/>
+
+    <menuitem id="menu_ia_suggestion"
+              name="Suggestions"
+              parent="menu_ia_assistant_root"
+              action="action_ia_suggestion"
+              groups="module_ia_assistant.group_ia_manager"
+              sequence="40"/>
+</odoo>

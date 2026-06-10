@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ia_compose_wizard_form" model="ir.ui.view">
+        <field name="name">ia.compose.wizard.form</field>
+        <field name="model">ia.compose.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assistant IA — Composer">
+                <sheet>
+                    <field name="res_model" invisible="1"/>
+                    <field name="res_id" invisible="1"/>
+                    <field name="state" invisible="1"/>
+
+                    <!-- ÉTAPE 1 : SAISIE -->
+                    <group invisible="state != 'input'">
+                        <field name="language"/>
+                        <field name="template_id"
+                               string="Modèle de prompt"
+                               placeholder="— Aucun (saisie libre) —"/>
+                        <field name="instruction"
+                               nolabel="1"
+                               colspan="2"
+                               placeholder="Décrivez ce que l'IA doit rédiger…"/>
+                    </group>
+
+                    <!-- ÉTAPE 2 : GÉNÉRATION -->
+                    <div class="text-center p-5" invisible="state != 'generating'">
+                        <i class="fa fa-spinner fa-spin fa-2x text-primary"/>
+                        <p class="text-muted mt-3">L'assistant IA rédige votre texte…</p>
+                    </div>
+
+                    <!-- ÉTAPE 3 : APERÇU -->
+                    <group invisible="state != 'preview'">
+                        <field name="generated_text"
+                               nolabel="1"
+                               colspan="2"
+                               widget="text"
+                               placeholder="Texte généré par l'IA…"/>
+                    </group>
+
+                    <!-- ÉTAPE 4 : TERMINÉ -->
+                    <div class="text-center p-5" invisible="state != 'done'">
+                        <i class="fa fa-check-circle fa-2x text-success"/>
+                        <p class="text-muted mt-3">Texte publié avec succès.</p>
+                    </div>
+                </sheet>
+
+                <footer>
+                    <!-- Étape 1 : Générer -->
+                    <button name="action_generate" type="object"
+                            string="Générer" class="btn-primary"
+                            invisible="state != 'input'"/>
+                    <!-- Étape 3 : Actions sur le résultat -->
+                    <button name="action_post_to_chatter" type="object"
+                            string="Poster dans le chatter" class="btn-primary"
+                            invisible="state != 'preview'"/>
+                    <button name="action_send_email" type="object"
+                            string="Envoyer par e-mail"
+                            invisible="state != 'preview'"/>
+                    <button name="action_back" type="object"
+                            string="← Modifier"
+                            invisible="state != 'preview'"/>
+                    <!-- Fermer -->
+                    <button string="Fermer" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ia_compose_wizard" model="ir.actions.act_window">
+        <field name="name">Assistant IA — Composer</field>
+        <field name="res_model">ia.compose.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

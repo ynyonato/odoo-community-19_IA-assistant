@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="module_ia_assistant.IaOverlay">
+        <div class="o_ia_modal_overlay" t-on-click="onOverlayClick">
+            <div class="o_ia_modal shadow-lg rounded">
+                <div class="o_ia_modal_header px-3 py-2 d-flex justify-content-between align-items-center">
+                    <strong><span style="color:#714b67">✦</span> Assistant IA</strong>
+                    <button class="btn-close" t-on-click="() => props.close()"/>
+                </div>
+                <div class="o_ia_modal_chat px-3 py-2 flex-grow-1 overflow-auto">
+                    <div t-if="state.response" class="alert alert-info" style="white-space:pre-wrap">
+                        <t t-esc="state.response"/>
+                    </div>
+                    <div t-elif="!state.loading" class="text-muted text-center py-4">
+                        Posez votre question à l'assistant IA…
+                    </div>
+                    <div t-if="state.loading" class="text-center text-muted py-2">
+                        <span class="spinner-border spinner-border-sm me-1"/>
+                        Génération en cours…
+                    </div>
+                </div>
+                <div class="o_ia_modal_input_area px-3 py-2">
+                    <textarea class="form-control mb-2" rows="2" t-model="state.input"
+                              placeholder="Ex: Rédige une relance pour ce client…"
+                              t-on-keydown="onKeydown"/>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary flex-grow-1"
+                                t-on-click="send"
+                                t-att-disabled="state.loading or !state.input.trim()">
+                            Envoyer
+                        </button>
+                        <button class="btn btn-secondary"
+                                t-on-click="insert"
+                                t-att-disabled="!state.response">
+                            Insérer dans le chatter
+                        </button>
+                    </div>
+                    <div t-if="state.tokens" class="text-muted small mt-1">
+                        Tokens utilisés: <t t-esc="state.tokens"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

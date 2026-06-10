@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="group_ia_user" model="res.groups">
+            <field name="name">IA User</field>
+            <field name="comment">Utilise l'assistant IA dans le chatter.</field>
+        </record>
+
+        <record id="group_ia_manager" model="res.groups">
+            <field name="name">IA Manager</field>
+            <field name="implied_ids" eval="[(4, ref('group_ia_user'))]"/>
+            <field name="comment">Gère les templates, logs et suggestions IA.</field>
+        </record>
+
+        <record id="group_ia_admin" model="res.groups">
+            <field name="name">IA Admin</field>
+            <field name="implied_ids" eval="[(4, ref('group_ia_manager'))]"/>
+            <field name="comment">Configure les fournisseurs IA et les quotas.</field>
+        </record>
+
+        <!-- Tous les utilisateurs internes → IA User -->
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_ia_user'))]"/>
+        </record>
+
+        <!-- Règles d'accès quota : utilisateur voit le sien -->
+        <record id="ia_quota_rule_user_own" model="ir.rule">
+            <field name="name">Quota IA : propre quota</field>
+            <field name="model_id" ref="model_res_ia_quota"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_ia_user'))]"/>
+        </record>
+
+        <record id="ia_quota_rule_manager_all" model="ir.rule">
+            <field name="name">Quota IA : manager voit tout</field>
+            <field name="model_id" ref="model_res_ia_quota"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_ia_manager'))]"/>
+        </record>
+
+        <!-- Logs : utilisateur voit les siens -->
+        <record id="ia_message_log_rule_user_own" model="ir.rule">
+            <field name="name">Logs IA : propres logs</field>
+            <field name="model_id" ref="model_ia_message_log"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_ia_user'))]"/>
+        </record>
+
+        <record id="ia_message_log_rule_manager_all" model="ir.rule">
+            <field name="name">Logs IA : manager voit tout</field>
+            <field name="model_id" ref="model_ia_message_log"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_ia_manager'))]"/>
+        </record>
+
+    </data>
+</odoo>

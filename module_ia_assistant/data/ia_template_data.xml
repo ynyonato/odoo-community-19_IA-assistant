@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- 1. Erreur technique — FR -->
+        <record id="ia_template_erreur_technique_fr" model="ia.prompt.template">
+            <field name="name">🔧 Erreur technique</field>
+            <field name="template_type">custom</field>
+            <field name="language">fr</field>
+            <field name="is_default" eval="True"/>
+            <field name="prompt_body">Je rencontre une erreur dans Odoo. Le message d'erreur est le suivant : {error_message}. Contexte : je travaille sur le modèle {model}, enregistrement {display_name}. Explique-moi la cause probable et la solution étape par étape, comme si tu étais un expert Odoo. Ton pédagogue et rassurant.</field>
+        </record>
+
+        <!-- 2. Blocage fonctionnel — FR -->
+        <record id="ia_template_blocage_fonctionnel_fr" model="ia.prompt.template">
+            <field name="name">🚧 Je suis bloqué(e)</field>
+            <field name="template_type">custom</field>
+            <field name="language">fr</field>
+            <field name="prompt_body">Je n'arrive pas à effectuer cette action dans Odoo : {blocked_action}. Je suis sur le modèle {model}, enregistrement {display_name}. Explique-moi pourquoi cette action pourrait être bloquée (droits d'accès, état, configuration, dépendances) et donne-moi la marche à suivre pour débloquer la situation. Ton méthodique et pratique.</field>
+        </record>
+
+        <!-- 3. Navigation / où trouver — FR -->
+        <record id="ia_template_navigation_fr" model="ia.prompt.template">
+            <field name="name">🧭 Où trouver…</field>
+            <field name="template_type">custom</field>
+            <field name="language">fr</field>
+            <field name="is_default" eval="True"/>
+            <field name="prompt_body">Je cherche la fonction suivante dans Odoo : {feature_name}. Je suis actuellement dans le module {module_name}. Dis-moi exactement dans quel menu se trouve cette fonction (chemin complet : Menu > Sous-menu > Option) et si elle nécessite des droits d'accès spécifiques ou l'installation d'un module complémentaire. Sois très précis sur le chemin de navigation.</field>
+        </record>
+
+        <!-- 4. Raccourci / astuce — FR -->
+        <record id="ia_template_astuce_fr" model="ia.prompt.template">
+            <field name="name">⚡ Astuce & raccourci</field>
+            <field name="template_type">custom</field>
+            <field name="language">fr</field>
+            <field name="prompt_body">Y a-t-il un raccourci clavier, une astuce ou une méthode rapide pour effectuer l'action suivante dans Odoo : {task_description} ? Je travaille sur le modèle {model}. Donne-moi le raccourci clavier le plus rapide, et si aucun n'existe, l'astuce la plus efficace pour gagner du temps. Ton concis et orienté productivité.</field>
+        </record>
+
+        <!-- 5. Explication d'un champ — FR -->
+        <record id="ia_template_explication_champ_fr" model="ia.prompt.template">
+            <field name="name">📋 À quoi sert ce champ ?</field>
+            <field name="template_type">custom</field>
+            <field name="language">fr</field>
+            <field name="prompt_body">Je vois le champ suivant dans Odoo et je ne comprends pas à quoi il sert : {field_label}. Il se trouve dans le modèle {model}, sur le formulaire de {display_name}. Explique-moi simplement : 1) À quoi sert ce champ, 2) Quel impact il a sur les autres modules (compta, stock, vente), 3) Un exemple concret d'utilisation. Pédagogue et accessible aux débutants.</field>
+        </record>
+
+        <!-- 6. Procédure métier pas à pas — FR -->
+        <record id="ia_template_procedure_metier_fr" model="ia.prompt.template">
+            <field name="name">📝 Procédure pas à pas</field>
+            <field name="template_type">custom</field>
+            <field name="language">fr</field>
+            <field name="is_default" eval="True"/>
+            <field name="prompt_body">Explique-moi comment réaliser l'opération suivante dans Odoo, étape par étape : {operation}. Je suis sur le modèle {model}. Détaille chaque étape avec le nom exact des boutons, menus et champs à utiliser. Mentionne les prérequis éventuels et les pièges à éviter. Ton guide pratique et complet.</field>
+        </record>
+
+        <!-- 7. Import / Export — FR -->
+        <record id="ia_template_import_export_fr" model="ia.prompt.template">
+            <field name="name">📥 Importer / Exporter</field>
+            <field name="template_type">custom</field>
+            <field name="language">fr</field>
+            <field name="prompt_body">J'ai besoin d'importer ou d'exporter des données dans Odoo. Opération souhaitée : {import_export_action}. Modèle concerné : {model}. Explique-moi le format de fichier à utiliser (CSV, Excel), les colonnes obligatoires, les erreurs fréquentes à éviter, et la procédure exacte dans Odoo. Donne-moi un exemple concret des premières lignes du fichier. Ton orienté solution.</field>
+        </record>
+
+        <!-- 8. Relance devis — FR (conservé, pratique métier) -->
+        <record id="ia_template_relance_devis_fr" model="ia.prompt.template">
+            <field name="name">✉️ Relance devis</field>
+            <field name="template_type">email</field>
+            <field name="language">fr</field>
+            <field name="prompt_body">Rédige un e-mail de relance poli et professionnel pour le devis {name} adressé à {partner_id}. Mentionne la valeur totale ({amount_total}) et propose une disponibilité pour répondre aux questions. Ton chaleureux et concis, 100 mots max.</field>
+        </record>
+
+        <!-- 9. Relance devis — Éwé -->
+        <record id="ia_template_relance_devis_ew" model="ia.prompt.template">
+            <field name="name">✉️ Relance devis (Éwé)</field>
+            <field name="template_type">email</field>
+            <field name="language">ew</field>
+            <field name="prompt_body">Ŋlɔ e-mail si me bubu le be nàɖo ɖe asi le asiɖeɖe {name} si woɖo ɖe {partner_id} ŋu le Eʋegbe me. Ðo ga home la ɖe eŋu ({amount_total}) eye nàɖo mɔ si dzi woate ŋu aɖo biabiawo ŋu ɖe eme.</field>
+        </record>
+
+        <!-- 10. Relance devis — Kabiyè -->
+        <record id="ia_template_relance_devis_kbp" model="ia.prompt.template">
+            <field name="name">✉️ Relance devis (Kabiyè)</field>
+            <field name="template_type">email</field>
+            <field name="language">kbp</field>
+            <field name="prompt_body">Ŋma email sʋʋŋʋ na pɩnzɩ {name} kɩ {partner_id} sʋʋŋʋ na Kabɩyɛ. Ɖoo liidiye nɩnzɩ ({amount_total}) nɛ yɔɔdɩ se pɔyɔɔdɩna pɔzɩ tɔm.</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="module_ia_assistant.IaQuotaBadge">
+        <span class="o_ia_quota_badge badge rounded-pill text-bg-secondary ms-1"
+              t-att-title="'Tokens restants : ' + (props.remaining ?? 0) + ' / ' + (props.limit ?? 0)">
+            <i class="fa fa-bolt me-1" role="img" aria-label="Quota"/>
+            <t t-esc="props.remaining ?? 0"/>
+        </span>
+    </t>
+
+</templates>
