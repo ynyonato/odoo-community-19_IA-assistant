@@ -731,6 +731,15 @@ msgstr "Kpekpeɖeŋu mete ŋu dzi ŋuɖoɖo o. Gbugbɔ te kpɔ."
 msgid "Je n'ai pas pu répondre avec ma source principale. Je consulte une source externe…"
 msgstr "Nyemete ŋu ɖo eŋu kple nye vevi tsoƒe o. Mele tsoƒe bubu dim…"
 
+msgid "L'assistant IA est désactivé pour votre compte. Contactez un administrateur."
+msgstr "IA kpekpeɖeŋu la mele dɔ wɔm na wò akɔnta o. Yi ɖe dɔdzikpɔla gbɔ."
+
+msgid "Assistant IA activé"
+msgstr "IA Kpekpeɖeŋu Le Dɔ Wɔm"
+
+msgid "Décochez pour désactiver le bouton IA pour cet utilisateur."
+msgstr "Ðe alea ɖa be nàtsi IA ƒe bɔtɔ̃ na zãla sia."
+
 msgid "Ouvrir l'assistant IA"
 msgstr "Ʋu IA Kpekpeɖeŋu"
 

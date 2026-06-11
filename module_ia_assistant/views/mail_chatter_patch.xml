@@ -12,14 +12,13 @@
             <field name="model">res.partner</field>
             <field name="inherit_id" ref="base.view_partner_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//div[@name='button_box']" position="inside">
+                <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
                     <button name="%(module_ia_assistant.action_ia_compose_wizard)d"
                             type="action"
-                            class="oe_stat_button bg-primary text-white rounded-pill px-3"
+                            class="oe_stat_button"
                             icon="fa-magic"
                             string="✦ Assistant IA"
-                            help="Ouvrir l'assistant IA — rédaction automatique"
-                            groups="module_ia_assistant.group_ia_user"/>
+                            help="Ouvrir l'assistant IA — rédaction automatique"/>
                 </xpath>
             </field>
         </record>
@@ -29,14 +28,13 @@
             <field name="model">sale.order</field>
             <field name="inherit_id" ref="sale.view_order_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//div[@name='button_box']" position="inside">
+                <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
                     <button name="%(module_ia_assistant.action_ia_compose_wizard)d"
                             type="action"
-                            class="oe_stat_button bg-primary text-white rounded-pill px-3"
+                            class="oe_stat_button"
                             icon="fa-magic"
                             string="✦ Assistant IA"
-                            help="Ouvrir l'assistant IA — rédaction automatique"
-                            groups="module_ia_assistant.group_ia_user"/>
+                            help="Ouvrir l'assistant IA — rédaction automatique"/>
                 </xpath>
             </field>
         </record>
@@ -46,14 +44,13 @@
             <field name="model">crm.lead</field>
             <field name="inherit_id" ref="crm.crm_lead_view_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//div[@name='button_box']" position="inside">
+                <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
                     <button name="%(module_ia_assistant.action_ia_compose_wizard)d"
                             type="action"
-                            class="oe_stat_button bg-primary text-white rounded-pill px-3"
+                            class="oe_stat_button"
                             icon="fa-magic"
                             string="✦ Assistant IA"
-                            help="Ouvrir l'assistant IA — rédaction automatique"
-                            groups="module_ia_assistant.group_ia_user"/>
+                            help="Ouvrir l'assistant IA — rédaction automatique"/>
                 </xpath>
             </field>
         </record>

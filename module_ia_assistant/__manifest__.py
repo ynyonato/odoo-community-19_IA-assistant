@@ -46,6 +46,7 @@ Langues : Français, Éwé, Kabiyè.
         'views/ia_suggestion_views.xml',
         'views/ia_compose_wizard_views.xml',
         'views/res_config_settings_views.xml',
+        'views/res_users_views.xml',
         'views/mail_chatter_patch.xml',
         'views/menus.xml',
     ],

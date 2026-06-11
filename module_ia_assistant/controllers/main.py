@@ -50,8 +50,16 @@ class IaAssistantController(http.Controller):
         })
         return messages
 
+    # ------------------------------------------------------------------
+    # Actions
+    # ------------------------------------------------------------------
+
     @http.route('/web/ia_assistant/check_model', type='jsonrpc', auth='user')
     def check_model(self, res_model):
+        """Check if model is enabled AND current user has IA access."""
+        user = request.env.user
+        if not user.ia_enabled:
+            return {'enabled': False, 'reason': 'disabled'}
         enabled = request.env['res.config.settings'].ia_is_model_enabled(res_model)
         return {'enabled': enabled}
 
@@ -87,6 +95,12 @@ class IaAssistantController(http.Controller):
         template_id=None,
     ):
         """Main IA chat endpoint — quota check, API call, chatter note."""
+        if not request.env.user.ia_enabled:
+            return {
+                'error': 'ia_disabled',
+                'message': _("L'assistant IA est désactivé pour votre compte. Contactez un administrateur."),
+            }
+
         quota = request.env['res.ia.quota'].get_or_create_for_user()
         if quota.is_blocked:
             request.env['ia.message.log'].sudo().create({

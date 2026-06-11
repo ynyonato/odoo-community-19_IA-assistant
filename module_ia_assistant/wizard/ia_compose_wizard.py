@@ -51,10 +51,11 @@ class IaComposeWizard(models.TransientModel):
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
-        if self._context.get('active_model'):
-            res['res_model'] = self._context['active_model']
-        if self._context.get('active_id'):
-            res['res_id'] = self._context['active_id']
+        ctx = self.env.context
+        if ctx.get('active_model'):
+            res['res_model'] = ctx['active_model']
+        if ctx.get('active_id'):
+            res['res_id'] = ctx['active_id']
         return res
 
     def action_generate(self):
@@ -125,7 +126,7 @@ class IaComposeWizard(models.TransientModel):
             'res_id': self.id,
             'view_mode': 'form',
             'target': 'new',
-            'context': self._context,
+            'context': self.env.context,
         }
 
     def action_post_to_chatter(self):

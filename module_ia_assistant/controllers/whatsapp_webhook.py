@@ -38,7 +38,7 @@ class IaWhatsAppWebhookController(http.Controller):
     # Incoming message handler (POST)
     # ------------------------------------------------------------------
 
-    @http.route('/ia/whatsapp/webhook', type='json', auth='public', methods=['POST'], csrf=False)
+    @http.route('/ia/whatsapp/webhook', type='http', auth='public', methods=['POST'], csrf=False)
     def whatsapp_webhook(self, **kwargs):
         """Receive incoming messages from Meta WhatsApp Business API."""
         # Check if WhatsApp is enabled in settings

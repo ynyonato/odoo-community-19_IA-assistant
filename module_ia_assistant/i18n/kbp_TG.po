@@ -731,6 +731,15 @@ msgstr "Ñɔɔtʋ fɛyɩ se pɩñʋ. Labɩnɩ kɩfalʋ."
 msgid "Je n'ai pas pu répondre avec ma source principale. Je consulte une source externe…"
 msgstr "Mɛfɛyɩ se mɔcosi nɛ mɛ-tɩnʋ sɔsɔ. Mɔŋcɔna tɩnʋ lɛɛtʋ taa…"
 
+msgid "L'assistant IA est désactivé pour votre compte. Contactez un administrateur."
+msgstr "IA ñɔɔtʋ fɛyɩ nɛ ŋ-kɔntɩ yɔɔ. Yɔɔdɩ nɛ ñʋʋdʋsɩ."
+
+msgid "Assistant IA activé"
+msgstr "IA Ñɔɔtʋ Lakɩ Tʋma"
+
+msgid "Décochez pour désactiver le bouton IA pour cet utilisateur."
+msgstr "Pʋzɩ se ŋwolo IA pɛtʋ labɩnʋ kʋnɛ yɔɔ."
+
 msgid "Ouvrir l'assistant IA"
 msgstr "Kuli IA Ñɔɔtʋ"
 

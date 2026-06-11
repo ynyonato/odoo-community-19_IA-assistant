@@ -798,6 +798,15 @@ msgstr "L'assistant n'a pas pu générer de réponse. Réessayez."
 msgid "Je n'ai pas pu répondre avec ma source principale. Je consulte une source externe…"
 msgstr "Je n'ai pas pu répondre avec ma source principale. Je consulte une source externe…"
 
+msgid "L'assistant IA est désactivé pour votre compte. Contactez un administrateur."
+msgstr "L'assistant IA est désactivé pour votre compte. Contactez un administrateur."
+
+msgid "Assistant IA activé"
+msgstr "Assistant IA activé"
+
+msgid "Décochez pour désactiver le bouton IA pour cet utilisateur."
+msgstr "Décochez pour désactiver le bouton IA pour cet utilisateur."
+
 msgid "Ouvrir l'assistant IA"
 msgstr "Ouvrir l'assistant IA"
 

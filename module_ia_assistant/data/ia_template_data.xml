@@ -30,7 +30,7 @@
 
         <!-- 4. Raccourci / astuce — FR -->
         <record id="ia_template_astuce_fr" model="ia.prompt.template">
-            <field name="name">⚡ Astuce & raccourci</field>
+            <field name="name">⚡ Astuce &amp; raccourci</field>
             <field name="template_type">custom</field>
             <field name="language">fr</field>
             <field name="prompt_body">Y a-t-il un raccourci clavier, une astuce ou une méthode rapide pour effectuer l'action suivante dans Odoo : {task_description} ? Je travaille sur le modèle {model}. Donne-moi le raccourci clavier le plus rapide, et si aucun n'existe, l'astuce la plus efficace pour gagner du temps. Ton concis et orienté productivité.</field>
