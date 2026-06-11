@@ -15,7 +15,7 @@ from .registry import register
 register(
     name='check_stock',
     description=_(
-        'Vérifie le stock disponible d\'un produit dans Odoo. '
+        'Vérifie le stock disponible d\'un produit dans Odoo Community 19. '
         'Utilise cet outil quand l\'utilisateur demande si un produit est en stock, '
         'combien il en reste, ou la disponibilité d\'un article.'
     ),

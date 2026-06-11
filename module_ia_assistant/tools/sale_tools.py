@@ -15,7 +15,7 @@ from .registry import register
 register(
     name='create_quotation',
     description=_(
-        'Crée un devis (bon de commande préliminaire) dans Odoo. '
+        'Crée un devis (bon de commande préliminaire) dans Odoo Community 19. '
         'Utilise cet outil quand l\'utilisateur demande de créer un devis pour un client.'
     ),
     parameters={
@@ -34,7 +34,7 @@ register(
                     'properties': {
                         'product_name': {
                             'type': 'string',
-                            'description': 'Nom du produit (sera recherché dans Odoo)',
+                            'description': 'Nom du produit (sera recherché dans Odoo Community 19)',
                         },
                         'quantity': {
                             'type': 'number',
@@ -123,7 +123,7 @@ def _create_quotation(env, contact_id, lines=None, notes=''):
 register(
     name='search_quotations',
     description=_(
-        'Recherche des devis ou commandes dans Odoo. '
+        'Recherche des devis ou commandes dans Odoo Community 19. '
         'Utilise cet outil pour retrouver un devis par nom, client ou état.'
     ),
     parameters={
@@ -178,7 +178,7 @@ def _search_quotations(env, query, limit=5):
 register(
     name='search_products',
     description=_(
-        'Recherche des articles/produits dans le catalogue Odoo. '
+        'Recherche des articles/produits dans le catalogue Odoo Community 19. '
         'Utilise cet outil pour vérifier la disponibilité, les prix ou les références '
         'd\'un produit.'
     ),

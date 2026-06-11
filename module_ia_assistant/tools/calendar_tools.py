@@ -15,7 +15,7 @@ from .registry import register
 register(
     name='create_meeting',
     description=_(
-        'Crée un rendez-vous ou un événement dans l\'agenda Odoo. '
+        'Crée un rendez-vous ou un événement dans l\'agenda Odoo Community 19. '
         'Utilise cet outil quand l\'utilisateur demande de planifier ou programmer '
         'un rendez-vous avec un client.'
     ),
@@ -117,7 +117,7 @@ def _create_meeting(env, name, start_date, duration_hours=1.0, contact_id=0,
 register(
     name='search_meetings',
     description=_(
-        'Recherche des rendez-vous ou événements dans l\'agenda Odoo. '
+        'Recherche des rendez-vous ou événements dans l\'agenda Odoo Community 19. '
         'Utilise cet outil pour vérifier les disponibilités ou retrouver un rendez-vous.'
     ),
     parameters={

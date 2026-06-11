@@ -99,10 +99,15 @@ class ResIaProvider(models.Model):
         help='Utilisé automatiquement si le fournisseur principal échoue.',
     )
     timeout_sec = fields.Integer(string='Timeout (s)', default=30)
+    ollama_host = fields.Char(
+        string='URL du serveur Ollama',
+        default='http://localhost:11434',
+        help='Adresse du serveur Ollama (local ou distant). Ex: http://192.168.1.50:11434',
+    )
     system_prompt = fields.Text(
         string='Prompt système',
         default=lambda self: _(
-            'Tu es un assistant professionnel intégré à Odoo. '
+            'Tu es un assistant professionnel intégré à Odoo Community 19. '
             'Réponds de façon concise, utile et adaptée au contexte métier fourni. '
             'Langues supportées : français, éwé, kabiyè. '
             'Tu peux utiliser des outils (tools) pour créer ou rechercher des contacts, '
@@ -184,7 +189,7 @@ class ResIaProvider(models.Model):
                 f'- {key}: {value}' for key, value in context_odoo.items() if value
             )
             if ctx_lines:
-                base = f"{base}\n\nContexte Odoo :\n{ctx_lines}"
+                base = f"{base}\n\nContexte Odoo Community 19 :\n{ctx_lines}"
         return base
 
     def _estimate_cost(self, prompt_tokens, completion_tokens):
@@ -320,10 +325,10 @@ class ResIaProvider(models.Model):
         raise last_error
 
     def _call_ollama(self, messages, system_prompt):
-        """Call a local Ollama model (offline mode)."""
+        """Call a local or remote Ollama model."""
         import requests
-        # Use model_name as the ollama model; default endpoint is localhost:11434
-        ollama_host = os.environ.get('OLLAMA_HOST', 'http://localhost:11434')
+        # Use configured ollama_host, fallback to env var, then default
+        ollama_host = self.ollama_host or os.environ.get('OLLAMA_HOST', 'http://localhost:11434')
         url = '%s/api/chat' % ollama_host.rstrip('/')
         ollama_messages = [{'role': 'system', 'content': system_prompt}]
         ollama_messages += [
@@ -533,10 +538,14 @@ class ResIaProvider(models.Model):
     # Tool execution loop
     # ------------------------------------------------------------------
 
-    def _execute_tool_loop(self, initial_messages, tools, system_prompt, result):
+    def _execute_tool_loop(self, initial_messages, tools, system_prompt, result,
+                            pii_sanitizer=None):
         """
         Execute the tool-use loop: call IA → check for tool_uses → execute →
         feed result back → repeat until final text.
+
+        PII sanitizer is used to: resolve pseudonyms before tool execution,
+        re-pseudonymize results before sending back to IA, and resolve final text.
 
         Returns (final_text, all_messages, total_tool_calls).
         """
@@ -544,13 +553,20 @@ class ResIaProvider(models.Model):
 
         tool_uses = result.get('tool_uses', [])
         if not tool_uses:
-            return result.get('text', ''), initial_messages, 0
+            final = result.get('text', '')
+            if pii_sanitizer:
+                final = pii_sanitizer.resolve_text(final)
+            return final, initial_messages, 0
 
-        # Build conversation with tool results
         all_messages = list(initial_messages)
         total_tool_calls = 0
 
         while tool_uses and total_tool_calls < MAX_TOOL_CALLS:
+            # --- Resolve tool arguments (pseudonyms → real values) ---
+            for tu in tool_uses:
+                if pii_sanitizer:
+                    tu['input'] = pii_sanitizer.resolve_arguments(tu['input'])
+
             # Build assistant content with tool_use blocks
             if self.provider == 'anthropic':
                 assistant_content = []
@@ -570,6 +586,8 @@ class ResIaProvider(models.Model):
                 for tu in tool_uses:
                     total_tool_calls += 1
                     exec_result = exec_tool(self.env, tu['name'], tu['input'])
+                    if pii_sanitizer:
+                        exec_result = pii_sanitizer.sanitize_tool_result(exec_result)
                     tool_results_content.append({
                         'type': 'tool_result',
                         'tool_use_id': tu['id'],
@@ -594,6 +612,8 @@ class ResIaProvider(models.Model):
                 for tu in tool_uses:
                     total_tool_calls += 1
                     exec_result = exec_tool(self.env, tu['name'], tu['input'])
+                    if pii_sanitizer:
+                        exec_result = pii_sanitizer.sanitize_tool_result(exec_result)
                     all_messages.append({
                         'role': 'tool',
                         'tool_call_id': tu['id'],
@@ -605,6 +625,8 @@ class ResIaProvider(models.Model):
                 for tu in tool_uses:
                     total_tool_calls += 1
                     exec_result = exec_tool(self.env, tu['name'], tu['input'])
+                    if pii_sanitizer:
+                        exec_result = pii_sanitizer.sanitize_tool_result(exec_result)
                     result_text = json.dumps(exec_result, ensure_ascii=False)
                     all_messages.append({
                         'role': 'user',
@@ -619,6 +641,8 @@ class ResIaProvider(models.Model):
                 for tu in tool_uses:
                     total_tool_calls += 1
                     exec_result = exec_tool(self.env, tu['name'], tu['input'])
+                    if pii_sanitizer:
+                        exec_result = pii_sanitizer.sanitize_tool_result(exec_result)
                     all_messages.append({
                         'role': 'user',
                         'content': _('Résultat de l\'outil %(tool)s : %(result)s') % {
@@ -659,15 +683,19 @@ class ResIaProvider(models.Model):
 
             tool_uses = result.get('tool_uses', [])
 
-        return result.get('text', ''), all_messages, total_tool_calls
+        final_text = result.get('text', '')
+        if pii_sanitizer:
+            final_text = pii_sanitizer.resolve_text(final_text)
+        return final_text, all_messages, total_tool_calls
 
     def call_api_with_tools(self, messages, context_odoo=None, log_vals=None,
                             use_tools=True):
         """
-        Call the IA with tool-calling capability.
+        Call the IA with tool-calling capability and PII sanitization.
 
-        If use_tools=True, the IA gets access to Odoo tools (create contact,
-        search products, etc.) and can execute actions autonomously.
+        Personal data (names, phones, emails) is pseudonymized before sending
+        to the IA provider. Real values are only resolved at tool execution time.
+        The final response is de-pseudonymized before returning to the user.
 
         Returns the final text response after all tool executions.
         """
@@ -676,6 +704,13 @@ class ResIaProvider(models.Model):
             raise UserError(_('Le fournisseur IA « %s » est inactif.', self.name))
 
         from ..tools.registry import get_anthropic_tools, get_openai_tools, get_gemini_tools
+        from ..tools.pii_sanitizer import PiiSanitizer
+
+        # --- PII Sanitization ---
+        sanitizer = PiiSanitizer()
+        if context_odoo:
+            context_odoo = sanitizer.sanitize_context(context_odoo)
+        messages = sanitizer.sanitize_messages(messages)
 
         log_base = log_vals or {}
         start = time.time()
@@ -737,9 +772,9 @@ class ResIaProvider(models.Model):
             else:
                 raise UserError(_('Fournisseur IA non supporté : %s', self.provider))
 
-            # Execute tool loop
+            # Execute tool loop (with PII sanitizer for arg resolution)
             final_text, _, tool_calls_made = self._execute_tool_loop(
-                messages, tools, system_prompt, result
+                messages, tools, system_prompt, result, pii_sanitizer=sanitizer
             )
             total_tokens = result.get('total_tokens', 0)
 

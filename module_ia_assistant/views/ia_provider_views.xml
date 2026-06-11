@@ -44,6 +44,9 @@
                             <field name="api_key_masked" readonly="1"
                                    groups="module_ia_assistant.group_ia_manager"/>
                             <field name="timeout_sec"/>
+                            <field name="ollama_host"
+                                   attrs="{'invisible': [('provider', '!=', 'ollama')]}"
+                                   placeholder="http://localhost:11434"/>
                             <field name="max_tokens"/>
                             <field name="temperature"/>
                         </group>

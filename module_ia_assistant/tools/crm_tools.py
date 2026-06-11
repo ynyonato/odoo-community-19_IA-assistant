@@ -15,7 +15,7 @@ from .registry import register
 register(
     name='create_contact',
     description=_(
-        'Crée un nouveau contact (client, prospect, fournisseur) dans Odoo. '
+        'Crée un nouveau contact (client, prospect, fournisseur) dans Odoo Community 19. '
         'Utilise cet outil quand l\'utilisateur demande de créer ou d\'ajouter une '
         'personne ou une entreprise dans la base.'
     ),
@@ -88,7 +88,7 @@ def _create_contact(env, name, phone='', email='', company_name='',
 register(
     name='search_contacts',
     description=_(
-        'Recherche des contacts dans Odoo par nom, téléphone, email ou ville. '
+        'Recherche des contacts dans Odoo Community 19 par nom, téléphone, email ou ville. '
         'Utilise cet outil quand l\'utilisateur demande de trouver ou chercher '
         'un contact existant.'
     ),
@@ -155,7 +155,7 @@ register(
         'properties': {
             'contact_id': {
                 'type': 'integer',
-                'description': 'ID Odoo du contact à modifier (obligatoire)',
+                'description': 'ID Odoo Community 19 du contact à modifier (obligatoire)',
             },
             'name': {
                 'type': 'string',
@@ -208,7 +208,7 @@ def _update_contact(env, contact_id, **kwargs):
 register(
     name='create_lead',
     description=_(
-        'Crée une nouvelle piste ou opportunité commerciale (crm.lead) dans Odoo. '
+        'Crée une nouvelle piste ou opportunité commerciale (crm.lead) dans Odoo Community 19. '
         'Utilise cet outil quand l\'utilisateur signale un nouveau prospect, une demande '
         'commerciale ou une opportunité.'
     ),
@@ -225,7 +225,7 @@ register(
             },
             'contact_name': {
                 'type': 'string',
-                'description': 'Nom du contact si pas encore créé dans Odoo',
+                'description': 'Nom du contact si pas encore créé dans Odoo Community 19',
             },
             'email_from': {
                 'type': 'string',
@@ -290,7 +290,7 @@ def _create_lead(env, name, contact_id=0, contact_name='', email_from='',
 register(
     name='search_leads',
     description=_(
-        'Recherche des pistes/opportunités CRM dans Odoo. '
+        'Recherche des pistes/opportunités CRM dans Odoo Community 19. '
         'Utilise cet outil pour retrouver une piste existante par nom, contact ou étape.'
     ),
     parameters={
