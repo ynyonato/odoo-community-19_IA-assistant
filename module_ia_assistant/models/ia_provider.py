@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import json
 import logging
 import os
 import time
@@ -13,6 +14,7 @@ _logger = logging.getLogger(__name__)
 
 MAX_RETRIES = 3
 RETRY_DELAY_SEC = 1.5
+MAX_TOOL_CALLS = 5
 
 PROVIDER_DEFAULTS = {
     'anthropic': {
@@ -102,7 +104,12 @@ class ResIaProvider(models.Model):
         default=lambda self: _(
             'Tu es un assistant professionnel intégré à Odoo. '
             'Réponds de façon concise, utile et adaptée au contexte métier fourni. '
-            'Langues supportées : français, éwé, kabiyè.'
+            'Langues supportées : français, éwé, kabiyè. '
+            'Tu peux utiliser des outils (tools) pour créer ou rechercher des contacts, '
+            'pistes CRM, devis, produits, rendez-vous et vérifier les stocks. '
+            'Quand un utilisateur te demande une action concrète (créer, modifier, '
+            'rechercher), utilise l\'outil approprié plutôt que de simplement décrire '
+            'ce qu\'il faudrait faire.'
         ),
     )
     input_price_per_mtok = fields.Float(
@@ -356,6 +363,429 @@ class ResIaProvider(models.Model):
                 if attempt < MAX_RETRIES:
                     time.sleep(RETRY_DELAY_SEC * attempt)
         raise UserError(_('Ollama injoignable. Vérifiez que le service est lancé sur %s.', ollama_host))
+
+    # ------------------------------------------------------------------
+    # Tool-aware API calls (return tool_use blocks instead of text when IA
+    # decides to call a tool)
+    # ------------------------------------------------------------------
+
+    def _call_anthropic_with_tools(self, messages, system_prompt, tools):
+        """Call Anthropic with tool definitions. Returns full response object."""
+        import anthropic
+        from anthropic import APIConnectionError, RateLimitError
+
+        client = anthropic.Anthropic(
+            api_key=self._get_plain_api_key(),
+            timeout=self.timeout_sec,
+        )
+        api_messages = [
+            {'role': m['role'], 'content': m['content']}
+            for m in messages if m['role'] in ('user', 'assistant')
+        ]
+        last_error = None
+        for attempt in range(1, MAX_RETRIES + 1):
+            try:
+                response = client.messages.create(
+                    model=self.model_name,
+                    max_tokens=self.max_tokens,
+                    temperature=self.temperature,
+                    system=system_prompt,
+                    tools=tools,
+                    messages=api_messages,
+                )
+                # Check for tool_use blocks
+                text_blocks = []
+                tool_uses = []
+                for block in response.content:
+                    if block.type == 'text':
+                        text_blocks.append(block.text)
+                    elif block.type == 'tool_use':
+                        tool_uses.append({
+                            'id': block.id,
+                            'name': block.name,
+                            'input': dict(block.input) if block.input else {},
+                        })
+                usage = response.usage
+                return {
+                    'text': ''.join(text_blocks) if text_blocks else '',
+                    'tool_uses': tool_uses,
+                    'prompt_tokens': usage.input_tokens,
+                    'completion_tokens': usage.output_tokens,
+                    'total_tokens': usage.input_tokens + usage.output_tokens,
+                    'stop_reason': response.stop_reason,
+                }
+            except (RateLimitError, APIConnectionError) as err:
+                last_error = err
+                _logger.warning(
+                    'Anthropic API (tools) retry %s/%s: %s', attempt, MAX_RETRIES, err
+                )
+                if attempt < MAX_RETRIES:
+                    time.sleep(RETRY_DELAY_SEC * attempt)
+        raise last_error
+
+    def _call_openai_with_tools(self, messages, system_prompt, tools, base_url=None):
+        """Call OpenAI-compatible API with tool definitions."""
+        from openai import APIConnectionError, OpenAI, RateLimitError
+
+        kwargs = {
+            'api_key': self._get_plain_api_key(),
+            'timeout': self.timeout_sec,
+        }
+        if base_url:
+            kwargs['base_url'] = base_url
+        client = OpenAI(**kwargs)
+        api_messages = [{'role': 'system', 'content': system_prompt}]
+        api_messages += [
+            {'role': m['role'], 'content': m['content']}
+            for m in messages if m['role'] in ('user', 'assistant')
+        ]
+        last_error = None
+        for attempt in range(1, MAX_RETRIES + 1):
+            try:
+                response = client.chat.completions.create(
+                    model=self.model_name,
+                    max_tokens=self.max_tokens,
+                    temperature=self.temperature,
+                    messages=api_messages,
+                    tools=tools,
+                    tool_choice='auto',
+                )
+                choice = response.choices[0]
+                msg = choice.message
+                usage = response.usage
+                tool_calls = []
+                if msg.tool_calls:
+                    for tc in msg.tool_calls:
+                        tool_calls.append({
+                            'id': tc.id,
+                            'name': tc.function.name,
+                            'input': json.loads(tc.function.arguments) if tc.function.arguments else {},
+                        })
+                return {
+                    'text': msg.content or '',
+                    'tool_uses': tool_calls,
+                    'prompt_tokens': usage.prompt_tokens if usage else 0,
+                    'completion_tokens': usage.completion_tokens if usage else 0,
+                    'total_tokens': usage.total_tokens if usage else 0,
+                    'stop_reason': choice.finish_reason,
+                }
+            except (RateLimitError, APIConnectionError) as err:
+                last_error = err
+                _logger.warning(
+                    'OpenAI (tools) retry %s/%s: %s', attempt, MAX_RETRIES, err
+                )
+                if attempt < MAX_RETRIES:
+                    time.sleep(RETRY_DELAY_SEC * attempt)
+        raise last_error
+
+    def _call_gemini_with_tools(self, messages, system_prompt, tools):
+        """Call Gemini with function declarations."""
+        from google import genai
+        from google.genai import types as genai_types
+
+        last_error = None
+        for attempt in range(1, MAX_RETRIES + 1):
+            try:
+                client = genai.Client(api_key=self._get_plain_api_key())
+                contents = [system_prompt]
+                for m in messages:
+                    contents.append('%s: %s' % (m['role'].capitalize(), m['content']))
+                prompt = '\n'.join(contents)
+                response = client.models.generate_content(
+                    model=self.model_name,
+                    contents=prompt,
+                    config=genai_types.GenerateContentConfig(
+                        max_output_tokens=self.max_tokens,
+                        temperature=self.temperature,
+                        tools=[tools] if tools else None,
+                    ),
+                )
+                # Check for function calls
+                text = ''
+                tool_uses = []
+                for part in response.candidates[0].content.parts if response.candidates else []:
+                    if part.text:
+                        text += part.text
+                    if hasattr(part, 'function_call') and part.function_call:
+                        fc = part.function_call
+                        tool_uses.append({
+                            'id': fc.name,
+                            'name': fc.name,
+                            'input': dict(fc.args) if fc.args else {},
+                        })
+                usage = response.usage_metadata
+                return {
+                    'text': text,
+                    'tool_uses': tool_uses,
+                    'prompt_tokens': usage.prompt_token_count if usage else 0,
+                    'completion_tokens': usage.candidates_token_count if usage else 0,
+                    'total_tokens': (usage.prompt_token_count + usage.candidates_token_count) if usage else 0,
+                    'stop_reason': 'tool_use' if tool_uses else 'stop',
+                }
+            except Exception as err:
+                last_error = err
+                _logger.warning('Gemini (tools) retry %s/%s: %s', attempt, MAX_RETRIES, err)
+                if attempt < MAX_RETRIES:
+                    time.sleep(RETRY_DELAY_SEC * attempt)
+        raise last_error
+
+    # ------------------------------------------------------------------
+    # Tool execution loop
+    # ------------------------------------------------------------------
+
+    def _execute_tool_loop(self, initial_messages, tools, system_prompt, result):
+        """
+        Execute the tool-use loop: call IA → check for tool_uses → execute →
+        feed result back → repeat until final text.
+
+        Returns (final_text, all_messages, total_tool_calls).
+        """
+        from ..tools.registry import execute_tool as exec_tool  # noqa
+
+        tool_uses = result.get('tool_uses', [])
+        if not tool_uses:
+            return result.get('text', ''), initial_messages, 0
+
+        # Build conversation with tool results
+        all_messages = list(initial_messages)
+        total_tool_calls = 0
+
+        while tool_uses and total_tool_calls < MAX_TOOL_CALLS:
+            # Build assistant content with tool_use blocks
+            if self.provider == 'anthropic':
+                assistant_content = []
+                if result.get('text'):
+                    assistant_content.append({'type': 'text', 'text': result['text']})
+                for tu in tool_uses:
+                    assistant_content.append({
+                        'type': 'tool_use',
+                        'id': tu['id'],
+                        'name': tu['name'],
+                        'input': tu['input'],
+                    })
+                all_messages.append({'role': 'assistant', 'content': assistant_content})
+
+                # Execute tools and build user content with tool results
+                tool_results_content = []
+                for tu in tool_uses:
+                    total_tool_calls += 1
+                    exec_result = exec_tool(self.env, tu['name'], tu['input'])
+                    tool_results_content.append({
+                        'type': 'tool_result',
+                        'tool_use_id': tu['id'],
+                        'content': json.dumps(exec_result, ensure_ascii=False),
+                    })
+                all_messages.append({'role': 'user', 'content': tool_results_content})
+
+            elif self.provider in ('openai', 'deepseek'):
+                # Assistant message with tool_calls
+                asst_msg = {'role': 'assistant', 'content': result.get('text') or None}
+                asst_msg['tool_calls'] = [{
+                    'id': tu['id'],
+                    'type': 'function',
+                    'function': {
+                        'name': tu['name'],
+                        'arguments': json.dumps(tu['input'], ensure_ascii=False),
+                    },
+                } for tu in tool_uses]
+                all_messages.append(asst_msg)
+
+                # Tool result messages (one per tool call)
+                for tu in tool_uses:
+                    total_tool_calls += 1
+                    exec_result = exec_tool(self.env, tu['name'], tu['input'])
+                    all_messages.append({
+                        'role': 'tool',
+                        'tool_call_id': tu['id'],
+                        'content': json.dumps(exec_result, ensure_ascii=False),
+                    })
+
+            elif self.provider == 'gemini':
+                # Simplified for Gemini: append as text
+                for tu in tool_uses:
+                    total_tool_calls += 1
+                    exec_result = exec_tool(self.env, tu['name'], tu['input'])
+                    result_text = json.dumps(exec_result, ensure_ascii=False)
+                    all_messages.append({
+                        'role': 'user',
+                        'content': _('Résultat de l\'outil %(tool)s : %(result)s') % {
+                            'tool': tu['name'],
+                            'result': result_text,
+                        },
+                    })
+
+            elif self.provider == 'ollama':
+                # Ollama: execute tools as plain text simulation
+                for tu in tool_uses:
+                    total_tool_calls += 1
+                    exec_result = exec_tool(self.env, tu['name'], tu['input'])
+                    all_messages.append({
+                        'role': 'user',
+                        'content': _('Résultat de l\'outil %(tool)s : %(result)s') % {
+                            'tool': tu['name'],
+                            'result': json.dumps(exec_result, ensure_ascii=False),
+                        },
+                    })
+
+            # Call IA again with tool results
+            try:
+                if self.provider == 'anthropic':
+                    result = self._call_anthropic_with_tools(
+                        all_messages, system_prompt, tools
+                    )
+                elif self.provider == 'openai':
+                    result = self._call_openai_with_tools(
+                        all_messages, system_prompt, tools
+                    )
+                elif self.provider == 'deepseek':
+                    result = self._call_openai_with_tools(
+                        all_messages, system_prompt, tools,
+                        base_url='https://api.deepseek.com',
+                    )
+                elif self.provider == 'gemini':
+                    result = self._call_gemini_with_tools(
+                        all_messages, system_prompt, tools
+                    )
+                elif self.provider == 'ollama':
+                    # Ollama: re-call without tools (plain text)
+                    result = self._call_ollama(all_messages, system_prompt)
+                    result['tool_uses'] = []
+                    result['stop_reason'] = 'stop'
+                else:
+                    raise UserError(_('Fournisseur IA non supporté : %s', self.provider))
+            except Exception as err:
+                _logger.exception('IA tool loop: API call failed')
+                return str(err), [], total_tool_calls
+
+            tool_uses = result.get('tool_uses', [])
+
+        return result.get('text', ''), all_messages, total_tool_calls
+
+    def call_api_with_tools(self, messages, context_odoo=None, log_vals=None,
+                            use_tools=True):
+        """
+        Call the IA with tool-calling capability.
+
+        If use_tools=True, the IA gets access to Odoo tools (create contact,
+        search products, etc.) and can execute actions autonomously.
+
+        Returns the final text response after all tool executions.
+        """
+        self.ensure_one()
+        if not self.is_active:
+            raise UserError(_('Le fournisseur IA « %s » est inactif.', self.name))
+
+        from ..tools.registry import get_anthropic_tools, get_openai_tools, get_gemini_tools
+
+        log_base = log_vals or {}
+        start = time.time()
+        system_prompt = self._build_system_prompt(context_odoo)
+        status = 'ok'
+        error_message = False
+        total_tokens = 0
+        tool_calls_made = 0
+        final_text = ''
+
+        # Build tool definitions per provider
+        tools = None
+        if use_tools:
+            if self.provider == 'anthropic':
+                tools = get_anthropic_tools()
+            elif self.provider in ('openai', 'deepseek'):
+                tools = get_openai_tools()
+            elif self.provider == 'gemini':
+                tools = get_gemini_tools()
+            # Ollama: no native tools, simulate with system prompt
+
+        try:
+            # First call
+            if self.provider == 'anthropic':
+                result = self._call_anthropic_with_tools(
+                    messages, system_prompt, tools
+                )
+            elif self.provider == 'openai':
+                result = self._call_openai_with_tools(
+                    messages, system_prompt, tools
+                )
+            elif self.provider == 'deepseek':
+                result = self._call_openai_with_tools(
+                    messages, system_prompt, tools,
+                    base_url='https://api.deepseek.com',
+                )
+            elif self.provider == 'gemini':
+                result = self._call_gemini_with_tools(
+                    messages, system_prompt, tools
+                )
+            elif self.provider == 'ollama':
+                # Ollama: inject tool list in system prompt for text-based simulation
+                if use_tools and tools:
+                    tool_list = get_anthropic_tools()
+                    tool_desc = '\n'.join(
+                        '- %s: %s' % (t['name'], t['description'])
+                        for t in tool_list
+                    )
+                    system_prompt += _(
+                        '\n\nOUTILS DISPONIBLES (réponds au format JSON si tu veux '
+                        'utiliser un outil) :\n%s\n\nFormat de réponse outil : '
+                        '{"tool": "nom_outil", "arguments": {...}}'
+                    ) % tool_desc
+                result = self._call_ollama(messages, system_prompt)
+                # Try to parse tool calls from text for Ollama
+                parsed_tools = self._parse_ollama_tool_calls(result.get('text', ''))
+                result['tool_uses'] = parsed_tools
+                result['stop_reason'] = 'tool_use' if parsed_tools else 'stop'
+            else:
+                raise UserError(_('Fournisseur IA non supporté : %s', self.provider))
+
+            # Execute tool loop
+            final_text, _, tool_calls_made = self._execute_tool_loop(
+                messages, tools, system_prompt, result
+            )
+            total_tokens = result.get('total_tokens', 0)
+
+        except Exception as err:
+            status = 'error'
+            error_message = str(err)
+            _logger.exception('IA tool-calling failed for provider %s', self.name)
+            raise
+        finally:
+            elapsed_ms = int((time.time() - start) * 1000)
+            self.env['ia.message.log'].sudo().create({
+                'user_id': self.env.user.id,
+                'provider_id': self.id,
+                'res_model': log_base.get('res_model'),
+                'res_id': log_base.get('res_id'),
+                'prompt_tokens': 0,
+                'completion_tokens': 0,
+                'total_tokens': total_tokens,
+                'cost_usd': 0.0,
+                'response_time_ms': elapsed_ms,
+                'status': status,
+                'error_message': error_message,
+                'language_detected': log_base.get('language_detected'),
+            })
+
+        return final_text
+
+    def _parse_ollama_tool_calls(self, text):
+        """Parse tool calls from Ollama text response (best-effort)."""
+        import json as _json
+        import re
+        tool_uses = []
+        # Look for JSON blocks: { "tool": "...", "arguments": {...} }
+        pattern = r'\{[^{}]*"tool"\s*:\s*"([^"]+)"\s*,\s*"arguments"\s*:\s*(\{[^}]+\})[^{}]*\}'
+        for match in re.finditer(pattern, text, re.DOTALL):
+            tool_name = match.group(1)
+            try:
+                args = _json.loads(match.group(2))
+            except _json.JSONDecodeError:
+                continue
+            tool_uses.append({
+                'id': 'ollama_%s' % len(tool_uses),
+                'name': tool_name,
+                'input': args,
+            })
+        return tool_uses
 
     def call_api(self, messages, context_odoo=None, log_vals=None, use_cache=True):
         """Call the configured provider and log the exchange."""

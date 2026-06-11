@@ -17,3 +17,6 @@ access_ia_response_cache_admin,ia.response.cache admin,model_ia_response_cache,g
 access_ia_compose_wizard_user,ia.compose.wizard user,model_ia_compose_wizard,group_ia_user,1,1,1,0
 access_ia_compose_wizard_manager,ia.compose.wizard manager,model_ia_compose_wizard,group_ia_manager,1,1,1,1
 access_ia_compose_wizard_internal,ia.compose.wizard internal,model_ia_compose_wizard,base.group_user,1,1,1,0
+access_ia_tool_execution_user,ia.tool.execution user,model_ia_tool_execution,group_ia_user,1,0,0,0
+access_ia_tool_execution_manager,ia.tool.execution manager,model_ia_tool_execution,group_ia_manager,1,0,0,0
+access_ia_tool_execution_admin,ia.tool.execution admin,model_ia_tool_execution,group_ia_admin,1,1,1,1

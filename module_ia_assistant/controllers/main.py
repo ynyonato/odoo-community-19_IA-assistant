@@ -134,9 +134,10 @@ class IaAssistantController(http.Controller):
         provider_used = provider
 
         try:
-            response_text = provider.call_api(
+            response_text = provider.call_api_with_tools(
                 messages,
                 context_odoo=context_odoo,
+                use_tools=True,
                 log_vals={
                     'res_model': res_model,
                     'res_id': res_id,
@@ -157,9 +158,10 @@ class IaAssistantController(http.Controller):
                 fallback_used = True
                 provider_used = fallback
                 try:
-                    response_text = fallback.call_api(
+                    response_text = fallback.call_api_with_tools(
                         messages,
                         context_odoo=context_odoo,
+                        use_tools=True,
                         log_vals={
                             'res_model': res_model,
                             'res_id': res_id,

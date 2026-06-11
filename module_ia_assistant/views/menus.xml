@@ -45,4 +45,11 @@
               action="action_ia_suggestion"
               groups="module_ia_assistant.group_ia_manager"
               sequence="40"/>
+
+    <menuitem id="menu_ia_tool_execution"
+              name="Exécutions d'outils"
+              parent="menu_ia_assistant_root"
+              action="ia_tool_execution_action"
+              groups="module_ia_assistant.group_ia_admin"
+              sequence="50"/>
 </odoo>

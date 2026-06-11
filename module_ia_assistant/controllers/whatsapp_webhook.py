@@ -191,9 +191,10 @@ class IaWhatsAppWebhookController(http.Controller):
         ).format(**context_odoo)
 
         try:
-            response_text = provider.sudo().call_api(
+            response_text = provider.sudo().call_api_with_tools(
                 [{'role': 'user', 'content': text_body}],
                 context_odoo=context_odoo,
+                use_tools=True,
                 log_vals={
                     'res_model': 'res.partner',
                     'res_id': partner.id,
